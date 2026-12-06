@@ -14,9 +14,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const DESCRIPTION = "Guarda y ordena tus marcadores. Solo tú los ves.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://indice-phi.vercel.app"),
   title: "índice",
-  description: "Guarda y ordena tus marcadores. Solo tú los ves.",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "índice",
+    description: DESCRIPTION,
+    siteName: "índice",
+    locale: "es_ES",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Portada de índice: Tus enlaces, con índice como un buen libro.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "índice",
+    description: DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
