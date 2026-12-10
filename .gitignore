@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Configuración local de agentes
 .agents/
+
+# Skill de terceros pesada: vive en .agents/ (ignorada), enlazada aquí
+.claude/skills/design-taste-frontend
