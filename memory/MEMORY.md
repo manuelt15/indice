@@ -4,7 +4,7 @@
 Está **en producción** en https://indice-phi.vercel.app, y Vercel solo despliega `main`: un push
 ahí es un despliegue a producción. Stack real: Next.js 16 (App Router, Server Actions), React 19,
 TypeScript, Tailwind 4, shadcn/ui con `@shadcn/lint`, Better Auth, Drizzle ORM con Postgres en
-Neon (Frankfurt), MapLibre con CARTO, Vitest con PGlite.
+Neon (Frankfurt), Vitest con PGlite.
 
 Las reglas de estilo del repo viven en [DESIGN.md](../DESIGN.md); el catálogo vivo de tokens y
 componentes es la ruta `/kit`. Esta carpeta sigue la convención del toolkit e integra la memoria
@@ -34,7 +34,7 @@ Baseline enlaces rotos: 0 (creada el 2026-11-28)
 
 ## Qué no se toca
 
-- `.env.local` (secretos de Neon, Better Auth, Google, GitHub y CARTO; `.env.example` los explica): nunca imprimir sus valores.
+- `.env.local` (secretos de Neon, Better Auth, Google y GitHub; `.env.example` los explica): nunca imprimir sus valores.
 - `main`: cada fase va en su rama y se integra con merge cuando Manuel lo dice; nunca push a `main` sin su confirmación.
 - Los datos reales de Manuel nunca van al repo: sus marcadores entran por importación.
 - `AGENTS.md`: lo mantiene `next dev`; si se quita de un diff, se re-crea solo y deja el tree sucio.

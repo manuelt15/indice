@@ -8,7 +8,7 @@ el 2026-10-09) y del estado del README; el detalle de cada fase sigue ahí.
 
 ## ⏳ Abierto
 
-- **F8b · MFA y DPAs (Manuel).** Activar MFA en GitHub, Vercel, Neon, Google Cloud y CARTO, y aceptar los DPA de Vercel y Neon comprobándolo en sus paneles. Abierto desde 2026-10-04: F8b no cierra sin esto.
+- **F8b · MFA y DPAs (Manuel).** Activar MFA en GitHub, Vercel, Neon y Google Cloud, y aceptar los DPA de Vercel y Neon comprobándolo en sus paneles. Abierto desde 2026-10-04: F8b no cierra sin esto.
 - **F9 · BETTER_AUTH_URL estable (Manuel).** Usar el dominio del proyecto (no la URL de cada deploy) en Vercel y en las apps OAuth: Better Auth rechaza orígenes distintos. Abierto desde 2026-10-04.
 - **F9 · Limpieza diaria.** Comprobar en los logs de Vercel que el cron de las 4:00 (`/api/cron/limpieza`) responde 200. Abierto desde el 2026-10-05; sin mirar el 2026-10-09.
 - **F9 · IA de Vercel (Manuel).** Desactivar el entrenamiento de IA con nuestro contenido y solo entonces añadirlo a la política de privacidad (lección: no afirmarlo antes de hacerlo).

@@ -71,7 +71,7 @@
 ```
 app/            rutas finas: solo componen, sin estilos propios
 features/       bookmarks · import · search · auth · onboarding (lógica + UI del dominio)
-components/ds/  sistema "terminal": Frame, Label, Globe, GlyphBars, Heatmap, IndexList, Kbd, CommandBox, MiniMap
+components/ds/  sistema "terminal": Frame, Label, Globe, GlyphBars, Heatmap, IndexList, Kbd, CommandBox
 components/ui/  primitivos shadcn, variantes con cva
 lib/            dal (acceso a datos, solo servidor) · validación zod · utilidades
 ```
@@ -227,8 +227,8 @@ Cada fase se cierra solo cuando su criterio se cumple con evidencia (tests, lint
   - [x] `docs/compliance.md`: registro de tratamientos, encargados con región y DPA, retención, brechas (AEPD en 72 h) y plan de incidentes.
   - [x] Revisión WCAG 2.2 AA de las pantallas principales (teclado, foco, contraste, etiquetas, reduced-motion). Arreglado: `/entrar` sin `h1` y el gris de metadatos (#777373 a #6c6868) sobre fondos grises.
   - [x] Minimización: no se guarda la foto de perfil de Google o GitHub, los tokens OAuth se guardan cifrados y la migración 0006 borra los anteriores.
-  - [ ] *Manuel:* MFA en GitHub, Vercel, Neon, Google Cloud y CARTO; aceptar los DPA de Vercel y Neon (se aceptan con sus términos; comprobar en sus paneles).
-- [ ] **F9 · Deploy.** Pendiente de Manuel: desactivar en Vercel el entrenamiento de IA con nuestro contenido y, después, decirlo en la política de privacidad; preguntar al soporte de Neon un plazo fijo de borrado de copias. Preview en Vercel (con `CARTO_BASEMAPS_API_KEY` en sus variables de entorno); producción **solo con confirmación de Manuel**. *Hecho cuando:* la URL de preview funciona, pasan los tests y la `/security-review`, y **F8b está cerrada**.
+  - [ ] *Manuel:* MFA en GitHub, Vercel, Neon y Google Cloud; aceptar los DPA de Vercel y Neon (se aceptan con sus términos; comprobar en sus paneles).
+- [ ] **F9 · Deploy.** Pendiente de Manuel: desactivar en Vercel el entrenamiento de IA con nuestro contenido y, después, decirlo en la política de privacidad; preguntar al soporte de Neon un plazo fijo de borrado de copias. Preview en Vercel; producción **solo con confirmación de Manuel**. *Hecho cuando:* la URL de preview funciona, pasan los tests y la `/security-review`, y **F8b está cerrada**.
   - [x] *Código:* `vercel.json` con funciones en `fra1` (Frankfurt, como dice la privacidad).
   - [x] *Código:* limpieza diaria con Vercel Cron (`/api/cron/limpieza`, protegida con `CRON_SECRET`): sesiones caducadas, códigos caducados y límites de uso viejos. Con test.
   - [x] *Código:* en producción, sin servicio de correo configurado, `/entrar` no ofrece el código por correo (solo Google y GitHub).

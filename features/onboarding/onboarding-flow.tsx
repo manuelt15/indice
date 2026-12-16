@@ -106,8 +106,8 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
 
           <p id="city-help" className="flex gap-2.5 rounded-lg border border-dotted border-border p-3 text-sm text-body">
             <InfoCircledIcon aria-hidden className="mt-0.5 shrink-0 text-primary" />
-            Solo pedimos la ciudad, nunca tu ubicación exacta ni acceso al GPS. La usamos para el mapa del pie de página, que
-            solo ves tú. Puedes cambiarla o borrarla cuando quieras.
+            Solo pedimos la ciudad, nunca tu ubicación exacta ni acceso al GPS. La usamos para saludarte en el pie de página,
+            que solo ves tú. Puedes cambiarla o borrarla cuando quieras.
           </p>
 
           <div className="flex items-start gap-2.5">

@@ -1,10 +1,9 @@
 import Link from "next/link"
 import { cn } from "cn"
 import { Logo } from "@/components/ds/logo"
-import { MiniMap } from "@/components/ds/mini-map"
 import { cityLabel } from "@/lib/geo"
 
-type FooterPerson = { name?: string | null; city?: string | null; cityCountry?: string | null; cityLat?: number | null; cityLng?: number | null }
+type FooterPerson = { name?: string | null; city?: string | null; cityCountry?: string | null }
 
 const LINKS = [
   { href: "/privacidad", label: "Privacidad" },
@@ -21,11 +20,9 @@ function SiteFooter({ person, className }: { person?: FooterPerson; className?: 
   const line = person
     ? [person.name?.trim(), place ? `desde ${place}` : null].filter(Boolean).join(", ")
     : "Hecho en Madrid. Estilo inspirado en mdxcn."
-  const hasCity = person?.cityLat != null && person?.cityLng != null
-  const center: [number, number] = hasCity ? [person.cityLng!, person.cityLat!] : [-3.7038, 40.4168]
   return (
     <footer className={cn("border-t border-dotted border-border", className)}>
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-8 px-5 py-8 sm:flex-row">
+      <div className="mx-auto w-full max-w-5xl px-5 py-8">
         <div className="flex flex-col gap-2">
           <Logo />
           <p className="font-mono text-xs text-muted-foreground">{line}</p>
@@ -37,7 +34,6 @@ function SiteFooter({ person, className }: { person?: FooterPerson; className?: 
             ))}
           </nav>
         </div>
-        <MiniMap center={center} place={hasCity ? place ?? "Tu ciudad" : "Madrid"} enabled={Boolean(process.env.CARTO_BASEMAPS_API_KEY)} />
       </div>
     </footer>
   )

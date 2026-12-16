@@ -125,7 +125,6 @@ No hay sombras. La profundidad la dan:
 - Hover y cambios de color: `duration-150`.
 - Pulsar un botón: `active:scale-97`.
 - Giro del logo al pasar el ratón: `duration-500`, -30°.
-- Pulso del mapa: `animate-ping-soft` (2,4 s).
 - Aviso (Toast): entra bajando con fundido y `zoom-in-95` en `duration-250`; sale subiendo con fundido en `duration-150`.
 - Todo respeta `prefers-reduced-motion`.
 
@@ -150,7 +149,6 @@ Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (pieza
 - **SiteIcon**: favicon o, si no hay o falla al cargar, la inicial. En oscuro lleva un fondo claro mínimo para que los favicons negros sigan viéndose.
 - **ThemeToggle**: sistema, claro u oscuro. El tema se aplica antes de pintar (`lib/theme.ts`), sin parpadeo.
 - **Toast**: aviso breve arriba, bajo la cabecera. Colores invertidos (`bg-foreground text-background`) para destacar sin sombra; etiqueta `[ hecho ]` o `[ error ]` en `primary-soft`. Se va solo a los 4 s y lo anuncia un lector de pantalla. Lo lanza `notify` de `LibraryProvider` (guardar y borrar enlaces).
-- **MiniMap**: mapa CARTO de 280 px en el footer, adaptado de mapcn. Carga al entrar en pantalla, cambia con el tema y muestra atribución visible. Las teselas se sirven desde el servidor.
 
 ### Iconos
 Solo **Radix Icons** (`@radix-ui/react-icons`, 15×15, `currentColor`). Excepciones: el globo (propio) y los logos oficiales de Google y GitHub en el login.

@@ -33,7 +33,6 @@ Servicios consultados desde el servidor sin datos identificativos (no son encarg
 | Servicio | Qué recibe |
 |---|---|
 | Photon de komoot (Alemania) | El texto que se escribe al buscar ciudad |
-| CARTO (mapas) | La zona del mapa que se muestra (la ciudad), con la clave de índice |
 | Cada web guardada | La petición de su favicon y de su título, desde la IP del servidor |
 
 ## 3. Retención
@@ -68,7 +67,7 @@ Servicios consultados desde el servidor sin datos identificativos (no son encarg
 
 ## 6. Brechas e incidentes
 
-1. **Detectar y contener:** revocar el secreto afectado (rotar `BETTER_AUTH_SECRET` invalida todas las sesiones; rotar la contraseña de `indice_app` con `npm run db:setup`; regenerar claves de OAuth y CARTO).
+1. **Detectar y contener:** revocar el secreto afectado (rotar `BETTER_AUTH_SECRET` invalida todas las sesiones; rotar la contraseña de `indice_app` con `npm run db:setup`; regenerar claves de OAuth).
 2. **Evaluar:** qué datos, cuántas personas, desde cuándo. Guardar evidencias (logs de Vercel y Neon).
 3. **Notificar a la AEPD en 72 horas** desde que se conoce, si hay riesgo para las personas (sede.aepd.gob.es).
 4. **Avisar a las personas afectadas** sin demora si el riesgo es alto, con lo ocurrido y qué hacer.
@@ -83,7 +82,6 @@ Registro de incidentes: ninguno.
 - [ ] MFA en Vercel.
 - [ ] MFA en Neon.
 - [ ] MFA en Google Cloud (cliente OAuth).
-- [ ] MFA en CARTO.
 - [ ] MFA en el servicio de correo cuando se elija.
 - [ ] Rama `main` protegida en GitHub (sin push directo, con revisión).
 - [ ] Dependabot activado (ya avisa de vulnerabilidades en el push).

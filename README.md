@@ -16,7 +16,7 @@ Guarda y ordena tus enlaces como el índice de un libro. Cada persona tiene su c
 - **Encuentra cualquiera** con ⌘K, por nombre, tag o dominio. La biblioteca se ordena de la A a la Z con las reglas del español.
 - **Resumen** con mapa de calor y barras escritos con caracteres, recientes y fijados.
 - **Favicons originales** de cada web, descargados por nuestro servidor para que tu navegador no hable con terceros.
-- **Pie con tu ciudad** en un mapa pequeño (solo lo ves tú). Nunca se pide la ubicación exacta.
+- **Pie con tu ciudad** en el saludo (solo lo ves tú). Nunca se pide la ubicación exacta.
 - **Ajustes:** cambiar nombre y ciudad, descargar todos tus datos en JSON y borrar la cuenta con todo lo asociado.
 - Tema claro, oscuro o del sistema, sin parpadeo.
 
@@ -24,14 +24,14 @@ Guarda y ordena tus enlaces como el índice de un libro. Cada persona tiene su c
 
 - **Sin contraseñas:** se entra con Google, GitHub o un código de 6 dígitos por correo (con hash, caduca en 10 minutos y admite 5 intentos).
 - **Aislamiento por cuenta, con dos barreras:** cada consulta filtra por usuario (`lib/dal`) y Postgres aplica Row Level Security forzada con un rol sin privilegios de dueño. Hay tests que comprueban que una cuenta no ve los datos de otra.
-- **Descargas seguras:** todo lo que descarga el servidor (títulos, favicons, mapa) pasa por `safeFetch`, que bloquea direcciones internas también tras el DNS y las redirecciones.
+- **Descargas seguras:** todo lo que descarga el servidor (títulos y favicons) pasa por `safeFetch`, que bloquea direcciones internas también tras el DNS y las redirecciones.
 - **CSP** con nonce y hash, cabeceras de seguridad y validación con zod de todas las entradas.
 - **Datos mínimos:** sin analítica ni cookies de seguimiento, sin foto de perfil y con los tokens de OAuth cifrados.
 - **Cumplimiento:** RGPD, LOPDGDD y LSSI-CE. Páginas de [privacidad](https://indice-phi.vercel.app/privacidad), [términos](https://indice-phi.vercel.app/terminos) y [aviso legal](https://indice-phi.vercel.app/aviso-legal). Registro de tratamientos, proveedores, retención y plan de incidentes en [`docs/compliance.md`](docs/compliance.md).
 
 ## Stack
 
-Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4, shadcn/ui con Radix Icons, Better Auth, Drizzle ORM, Postgres en Neon (Frankfurt), MapLibre con mapas de CARTO, Vercel (funciones en Frankfurt) y Vitest con PGlite.
+Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4, shadcn/ui con Radix Icons, Better Auth, Drizzle ORM, Postgres en Neon (Frankfurt), Vercel (funciones en Frankfurt) y Vitest con PGlite.
 
 El diseño está inspirado en [mdxcn](https://www.mdxcn.dev/) y documentado en [`DESIGN.md`](DESIGN.md): tokens en tres capas, componentes con variantes y `@shadcn/lint` para que nadie se salga del sistema. El catálogo vivo está en `/kit`.
 
@@ -66,7 +66,7 @@ npm run db:setup
 ```
 app/             Rutas finas: solo componen
 features/        Lógica y pantallas de cada parte (biblioteca, importar, bienvenida, ajustes, legal)
-components/ds/   Piezas propias de índice (marco, globo, mapa de calor, índice A-Z, mapa)
+components/ds/   Piezas propias de índice (marco, globo, mapa de calor, índice A-Z)
 components/ui/   Primitivos de shadcn adaptados
 lib/dal/         Único acceso a la base de datos, siempre filtrado por usuario
 lib/net/         Descargas seguras desde el servidor

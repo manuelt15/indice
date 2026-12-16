@@ -21,10 +21,6 @@ export function LegalNotice() {
           mantienen sus licencias. Los nombres, logotipos e iconos de otras webs que aparecen en tu índice pertenecen a sus
           dueños y solo se muestran para que reconozcas tus enlaces.
         </p>
-        <p>
-          El mapa usa datos de <LegalLink href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</LegalLink>{" "}
-          y estilos de <LegalLink href="https://carto.com/attribution/">© CARTO</LegalLink>.
-        </p>
       </LegalSection>
 
       <LegalSection label="enlaces" title="Enlaces a otras webs">

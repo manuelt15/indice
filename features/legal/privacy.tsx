@@ -80,8 +80,7 @@ export function Privacy() {
         </LegalList>
         <p>
           Algunos servicios externos los consulta nuestro servidor, nunca tu navegador, y no reciben quién eres: Photon de
-          komoot (Alemania) recibe lo que escribes al buscar tu ciudad; CARTO recibe la zona del mapa que se muestra; y cada web
-          que guardas recibe la petición de su icono.
+          komoot (Alemania) recibe lo que escribes al buscar tu ciudad; y cada web que guardas recibe la petición de su icono.
         </p>
       </LegalSection>
 
