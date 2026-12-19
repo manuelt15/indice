@@ -20,6 +20,7 @@ import {
   TrashIcon,
   UploadIcon,
 } from "@radix-ui/react-icons"
+import { AccentPicker } from "@/components/ds/accent-picker"
 import { Frame, FrameFooter } from "@/components/ds/frame"
 import { Globe } from "@/components/ds/globe"
 import { GlyphBars } from "@/components/ds/glyph-bars"
@@ -230,6 +231,10 @@ export default function KitPage() {
 
           <Frame label="categorías">
             <GlyphBars rows={CATEGORY_COUNTS} />
+          </Frame>
+
+          <Frame label="acentos">
+            <AccentPicker />
           </Frame>
 
           <Frame label="marca">

@@ -10,11 +10,11 @@
 
 La estructura la dan **marcos punteados** con una cruz `+` en cada esquina y una etiqueta en mono del tipo `[ recientes ]`, como las anotaciones de un plano. Los datos no se dibujan con gráficos de librería: se escriben con caracteres (`·░▒▓█` en el mapa de calor, `█░` en las barras), lo que mantiene la estética de terminal. La biblioteca se ordena de la A a la Z con puntos guía entre el nombre y el dominio, como el índice de un libro.
 
-El rojo de acento (`primary`, #c21d03) es la única nota de color. Marca etiquetas, datos y la acción principal. Nunca rellena superficies grandes.
+El acento (`primary`, por defecto naranja rojizo #c21d03) es la única nota de color. Marca etiquetas, datos y la acción principal. Nunca rellena superficies grandes. Cada persona puede elegirlo entre seis (naranja, azul, violeta, magenta, verde y cian) desde Ajustes.
 
 **Rasgos clave**
 - Tinta cálida sobre papel casi blanco; en oscuro, papel casi negro y tinta clara. Mismos tokens, otros valores.
-- Un solo color de acento, rojo, reservado para etiquetas, datos y la acción principal.
+- Un solo color de acento a la vez, elegible entre seis y naranja por defecto, reservado para etiquetas, datos y la acción principal.
 - Marcos punteados con cruces en las esquinas como unidad de agrupación. Sin sombras.
 - Geist Sans para el texto y Geist Mono para etiquetas, metadatos, atajos y botones.
 - Gráficos con caracteres, no con librerías.
@@ -47,6 +47,13 @@ Tres capas, todas en `app/globals.css`:
 | `--palette-dark-100/200/300` | #121111 · #191818 · #222020 | Derivados: negros cálidos del modo oscuro |
 | `--palette-dark-mute` | #8f8b8b | Derivado: metadatos en oscuro |
 | `--palette-dark-soft` | #5a2414 | Derivado: resaltado suave en oscuro |
+| `--palette-azul-100/200/300/400` | #1d4ed8 · #6b9bff · #bcd0ff · #1a2a55 | Acento azul: primary claro, primary oscuro, suave claro, suave oscuro |
+| `--palette-violeta-100/200/300/400` | #6d28d9 · #a78bfa · #d9c8ff · #33215e | Acento violeta, mismo orden |
+| `--palette-magenta-100/200/300/400` | #be185d · #f472b6 · #ffc1dc · #5a1a37 | Acento magenta, mismo orden |
+| `--palette-verde-100/200/300/400` | #15803d · #4ade80 · #b5ecc6 · #163f26 | Acento verde, mismo orden |
+| `--palette-cian-100/200/300/400` | #0e7490 · #22d3ee · #b3ecf7 · #11404b | Acento cian, mismo orden |
+
+El naranja, el acento por defecto, usa `--palette-primary-100/200/300` y `--palette-dark-soft`. Todos los acentos pasan 4,5:1 como `primary` sobre `background` en su tema.
 
 ### Semánticos
 
@@ -60,19 +67,22 @@ Tres capas, todas en `app/globals.css`:
 | `card` / `popover` | bg-100 | dark-100 / dark-200 | Superficies |
 | `muted` / `accent` | bg-200 | dark-200 | Hover y fondos suaves |
 | `secondary` | gray-selected | dark-300 | Estado seleccionado (pestañas, tema activo) |
-| `primary` | primary-100 | primary-200 | Acento: etiquetas, datos, acción principal, foco |
-| `primary-foreground` | bg-100 | dark-100 | Texto sobre el acento |
-| `primary-soft` | primary-300 | dark-soft | Resaltado de coincidencias y selección de texto |
-| `destructive` | primary-100 | primary-200 | Igual que el acento (ver abajo) |
+| `primary` | primary-100 | primary-200 | Acento: etiquetas, datos, acción principal, foco. Con `data-accent` en `<html>` toma el de ese acento (ver abajo) |
+| `primary-foreground` | bg-100 | dark-100 | Texto sobre el acento (no cambia con el acento) |
+| `primary-soft` | primary-300 | dark-soft | Resaltado de coincidencias y selección de texto. Cambia con el acento |
+| `destructive` | primary-100 | primary-200 | Naranja fijo: no cambia con el acento (ver abajo) |
 | `border` / `input` | gray-line | text-200 | Líneas punteadas y bordes de campos |
-| `ring` | primary-100 | primary-200 | Foco |
+| `ring` | primary-100 | primary-200 | Foco. Cambia con el acento |
+| `swatch-<acento>` | `<acento>-100` | `<acento>-200` | Punto de cada color en `AccentPicker` (`bg-swatch-azul`…). Vale el `primary` de ese acento en el tema activo, aunque no sea el elegido |
 | `overlay` | rgb(35 33 33 / 0.35) | rgb(0 0 0 / 0.6) | Fondo de diálogos |
+
+**Acento elegible.** `lib/theme.ts` guarda la lista blanca (`ACCENTS`) y, en el mismo `themeInitScript` que fija el tema, pone `data-accent` en `<html>` antes de pintar a partir de `localStorage` (`indice-acento`). Un valor fuera de la lista no pone nada. Solo cambian `primary`, `ring` y `primary-soft`. En `app/globals.css` el claro es `[data-accent="azul"]` y el oscuro `.dark[data-accent="azul"]`, declarados después de `.dark`; nunca se antepone `:root`, porque ganaría a `.dark` por especificidad. Sin atributo, o con naranja, todo queda como el diseño base.
 
 **Marcas de terceros.** Los colores oficiales de Google (`--color-google-red`, `-blue`, `-yellow`, `-green`) son tokens solo para su logo en el login. No se usan en ningún otro sitio.
 
-**Peligro.** El acento ya es rojo, así que una acción destructiva no se distingue por el color: se distingue por el texto ("Borrar mi cuenta y todos mis datos"), por el estilo `destructive` (borde punteado, sin relleno) y por una confirmación explícita.
+**Peligro.** `destructive` se queda siempre en naranja, elijas el acento que elijas: un «Borrar mi cuenta» en verde invitaría a pulsarlo. Con el acento por defecto no se distingue por el color, y con otro acento sí; en todos los casos se distingue por el texto ("Borrar mi cuenta y todos mis datos"), por el estilo `destructive` (borde punteado, sin relleno) y por una confirmación explícita.
 
-**Contraste.** `primary` sobre `background` y `primary-foreground` sobre `primary` superan 4,5:1 en los dos temas. `muted-foreground` también, incluso sobre `muted` y `secondary`. `faint` no, y por eso no se usa para texto.
+**Contraste.** `primary` sobre `background` y `primary-foreground` sobre `primary` superan 4,5:1 en los dos temas y con los seis acentos. `muted-foreground` también, incluso sobre `muted` y `secondary`. `faint` no, y por eso no se usa para texto.
 
 ## Typography
 
@@ -148,6 +158,7 @@ Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (pieza
 - **IndexList / IndexEntry / IndexJump**: biblioteca A–Z con puntos guía y barra de letras. Ordena con las reglas del español (la Ñ después de la N, las tildes no separan).
 - **SiteIcon**: favicon o, si no hay o falla al cargar, la inicial. En oscuro lleva un fondo claro mínimo para que los favicons negros sigan viéndose.
 - **ThemeToggle**: sistema, claro u oscuro. El tema se aplica antes de pintar (`lib/theme.ts`), sin parpadeo.
+- **AccentPicker**: seis círculos con el color de cada acento (`radiogroup`, áreas de 44x44) y anillo en el elegido. Pone o quita `data-accent` en `<html>` y lo recuerda en `localStorage` (`indice-acento`). Va en Ajustes, en el marco `[ apariencia ]`, y en `/kit`.
 - **Toast**: aviso breve arriba, bajo la cabecera. Colores invertidos (`bg-foreground text-background`) para destacar sin sombra; etiqueta `[ hecho ]` o `[ error ]` en `primary-soft`. Se va solo a los 4 s y lo anuncia un lector de pantalla. Lo lanza `notify` de `LibraryProvider` (guardar y borrar enlaces).
 
 ### Iconos

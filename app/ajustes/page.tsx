@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeftIcon, DownloadIcon } from "@radix-ui/react-icons"
+import { AccentPicker } from "@/components/ds/accent-picker"
 import { Frame } from "@/components/ds/frame"
 import { Logo } from "@/components/ds/logo"
 import { SiteFooter } from "@/components/ds/site-footer"
@@ -49,6 +50,15 @@ export default async function AjustesPage() {
 
         <Frame label="perfil">
           <ProfileForm initialName={user.name} initialCity={city} />
+        </Frame>
+
+        <Frame label="apariencia">
+          <div className="flex flex-col gap-4">
+            <p className="text-sm leading-relaxed text-body">
+              Color de los botones, enlaces y etiquetas. Se recuerda en este navegador.
+            </p>
+            <AccentPicker />
+          </div>
         </Frame>
 
         <Frame label="tus datos">
