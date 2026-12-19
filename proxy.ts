@@ -1,25 +1,10 @@
-import { createHash, randomBytes } from "node:crypto"
+import { randomBytes } from "node:crypto"
 import { NextRequest, NextResponse } from "next/server"
-import { themeInitScript } from "@/lib/theme"
-
-const themeHash = createHash("sha256").update(themeInitScript).digest("base64")
+import { buildPolicy } from "@/lib/csp"
 
 export function proxy(request: NextRequest) {
   const nonce = randomBytes(16).toString("base64")
-  const isDev = process.env.NODE_ENV === "development"
-  const policy = [
-    "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'sha256-${themeHash}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
-    // En desarrollo, Turbopack inyecta el CSS sin nonce (y con nonce el navegador ignora 'unsafe-inline').
-    isDev ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
-    "img-src 'self' data:",
-    "font-src 'self'",
-    `connect-src 'self'${isDev ? " ws:" : ""}`,
-    "object-src 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "frame-ancestors 'none'",
-  ].join("; ")
+  const policy = buildPolicy({ nonce, isDev: process.env.NODE_ENV === "development" })
 
   const headers = new Headers(request.headers)
   headers.set("Content-Security-Policy", policy)
