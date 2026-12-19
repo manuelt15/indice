@@ -84,7 +84,7 @@ export function SearchDialog({
         }
       }}
     >
-      <DialogContent label="buscar" showCloseButton={false} aria-describedby={undefined}>
+      <DialogContent label="buscar" showCloseButton={false} animateEnter={false} animateExit={false} aria-describedby={undefined}>
         <DialogTitle className="sr-only">Buscar enlaces</DialogTitle>
         <div className="flex items-center gap-2.5 border-b border-dotted border-border px-4 pt-5 pb-3 font-mono">
           <span aria-hidden className="text-primary">
