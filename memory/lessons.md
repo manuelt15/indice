@@ -28,3 +28,17 @@ cuándo está en [tasks/handovers-archive/](../tasks/handovers-archive/).
 - **Causa:** el primer `Toast` copiaba el marco de los diálogos (`bg-background`, borde punteado) y, flotando sin overlay, no se distinguía de la página.
 - **Arreglo:** colores invertidos (`bg-foreground text-background`) y animación también a la salida (`be80226`).
 - **Regla:** lo que flota sobre la página sin overlay lleva fondo distinto al de la página, en claro y en oscuro; medir su contraste antes de enseñarlo.
+
+### El foco de un diálogo de Radix se mueve cuando ya está cerrado, no al pedir el cierre
+
+- **Síntoma:** la ficha pedía mover el foco dentro de `onOpenChange(false)`; el constructor la devolvió porque no habría funcionado en el navegador.
+- **Causa:** mientras `open` es true, el `focusin` de `@radix-ui/react-focus-scope` devuelve el foco al diálogo; `onCloseAutoFocus` llega al desmontar, tras la salida animada.
+- **Arreglo:** efecto en `AddLinkDialog` sobre la transición abierto a cerrado (`debeRestaurarFoco`), con `destinoDeFoco` que descarta `body` como origen (`0991072`, `a943adb`).
+- **Regla:** antes de escribir una ficha sobre foco o eventos de una librería, leer su código en `node_modules`; y comprobar el caso «sin nada enfocado».
+
+### Ampliar el área táctil no puede robar clics al vecino
+
+- **Síntoma:** diseño dio NO APTO: pulsar el borde de Fijar abría el borrado.
+- **Causa:** `hit-slop` se aplicó a todos los `Button` a la vez y los botones pegados se pisaban.
+- **Arreglo:** variante `slop` (`both`, `y`, `gap-*`, `none`) que nunca cruza la mitad del hueco (`e58f0b2`).
+- **Regla:** un cambio global de área táctil se mide par a par con `elementFromPoint` a 2 px de cada borde, en escritorio y a 375 px, antes de darlo por bueno.

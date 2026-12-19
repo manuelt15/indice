@@ -11,7 +11,7 @@ componentes es la ruta `/kit`. Esta carpeta sigue la convención del toolkit e i
 previa del repo, que vivía en `tasks/`: el plan completo (decisiones y fases F0–F10) sigue en
 [tasks/todo.md](../tasks/todo.md) y los handovers en [tasks/handovers-archive/](../tasks/handovers-archive/).
 
-Actualizada: 2026-11-28
+Actualizada: 2026-12-19
 
 Baseline enlaces rotos: 0 (creada el 2026-11-28)
 
@@ -20,7 +20,9 @@ Baseline enlaces rotos: 0 (creada el 2026-11-28)
 - [Pendientes](pending.md) ([[pending]]) - antes de proponer trabajo: quedan tareas de Manuel (MFA, cron, IA de Vercel, Neon), el correo y el dominio
 - [Lecciones](lessons.md) ([[lessons]]) - antes de tocar avisos flotantes, textos legales o responder a Manuel
 - [Plan completo: decisiones y fases](../tasks/todo.md) - antes de cambiar decisiones de producto, seguridad o despliegue
-- [Handovers de sesiones anteriores](../tasks/handovers-archive/) - para retomar qué quedó a medias (2026-10-04 y 2026-10-09)
+- [Handovers de sesiones anteriores](../tasks/handovers-archive/) - para retomar qué quedó a medias (2026-10-04, 2026-10-09 y 2026-12-19)
+- [Handover 2026-12-19: acentos, animaciones y pulido](../tasks/handovers-archive/HANDOVER-2026-12-19-acentos-animaciones-pulido.md) - acentos, next 16.5.3, animaciones de Emil, áreas táctiles con `slop` y CSP con hashes; antes de tocar foco de diálogos, `Button` o `proxy.ts`
+- Perfil de riesgo aprobado (2026-12-19): `~/.hermes/audit/security/indice/perfil-riesgo.md`, contra el que revisa el CISO
 - [DESIGN.md](../DESIGN.md) - antes de tocar tokens, colores, tipografía o componentes
 - [docs/compliance.md](../docs/compliance.md) - si tocas privacidad, RGPD, retención, encargados o textos legales
 - [AGENTS.md](../AGENTS.md) - reglas del Next.js de este repo (lo reescribe `next dev` al arrancar)

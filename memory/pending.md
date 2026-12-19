@@ -8,6 +8,9 @@ el 2026-10-09) y del estado del README; el detalle de cada fase sigue ahí.
 
 ## ⏳ Abierto
 
+- **Áreas táctiles por debajo de 44 px (Manuel decide).** Desde el 2026-12-19. Sin hueco para ampliar: Fijar/Borrar 32x32 y la confirmación Borrar/No 28 de alto (`features/library/link-actions.tsx`), iconos de cabecera 32 de ancho, botones `sm` con `gap-2`/`gap-1.5` (36/34 de alto). Solapes escalados: radios de tema, pestañas a 375 px, ejemplos de `/kit`, checkbox, filas de enlaces de la biblioteca, lista de `/`, letras A-Z, pie y enlaces en párrafo. Recomendación de head-of-design: separar (tema, pestañas móviles, `/kit`, pie), rediseño aparte (filas, lista, A-Z, checkbox) y excepción WCAG 2.5.8 para enlaces en párrafo. Detalle en el handover del 2026-12-19.
+- **Dependabot: 1 alerta moderada** (esbuild vía drizzle-kit, solo desarrollo). Cerrarla exige salto mayor de drizzle-kit; el perfil de riesgo la deja fuera solo si se confirma que no llega a lo desplegado.
+
 - **F8b · MFA y DPAs (Manuel).** Activar MFA en GitHub, Vercel, Neon y Google Cloud, y aceptar los DPA de Vercel y Neon comprobándolo en sus paneles. Abierto desde 2026-10-04: F8b no cierra sin esto.
 - **F9 · BETTER_AUTH_URL estable (Manuel).** Usar el dominio del proyecto (no la URL de cada deploy) en Vercel y en las apps OAuth: Better Auth rechaza orígenes distintos. Abierto desde 2026-10-04.
 - **F9 · Limpieza diaria.** Comprobar en los logs de Vercel que el cron de las 4:00 (`/api/cron/limpieza`) responde 200. Abierto desde el 2026-10-05; sin mirar el 2026-10-09.
