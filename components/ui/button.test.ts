@@ -4,10 +4,13 @@ import { buttonVariants } from "@/components/ui/button"
 
 const variantes = ["default", "outline", "ghost", "destructive", "link"] as const
 const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8")
+/** Cuerpo de `@theme inline { ... }`: solo ahí Tailwind 4 genera la utilidad `transition-press`. */
+const tema = css.match(/@theme inline\s*\{([^}]*)\}/)?.[1] ?? ""
 
 describe("movimiento del botón", () => {
-  it("transition-press transiciona exactamente scale, background-color, border-color y color", () => {
-    expect(css).toContain("--transition-property-press: scale, background-color, border-color, color;")
+  it("transition-press transiciona exactamente scale, background-color, border-color y color, dentro de @theme inline", () => {
+    expect(tema).not.toBe("")
+    expect(tema).toContain("--transition-property-press: scale, background-color, border-color, color;")
   })
 
   for (const variant of variantes) {
