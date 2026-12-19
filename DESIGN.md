@@ -147,11 +147,11 @@ No hay sombras. La profundidad la dan:
 Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (piezas propias de índice). Las variantes se definen con `cva` dentro del componente; `@shadcn/lint` impide cambiar su estilo desde fuera (solo se permite layout: márgenes, ancho, posición).
 
 ### `components/ui`
-- **Button**: variantes `default` (relleno de acento), `outline` (borde punteado), `ghost`, `destructive` (borde punteado en rojo, sin relleno), `link`. Tamaños `default` (h-9), `sm` (h-7), `icon`. Texto en mono.
+- **Button**: variantes `default` (relleno de acento), `outline` (borde punteado), `ghost`, `destructive` (borde punteado en rojo, sin relleno), `link`. Tamaños `default` (h-9, 36 px), `sm` (h-7, 28 px), `icon` (size-8, 32 px): el tamaño visual no cambia, el área táctil es de 44x44 con `hit-slop`. Texto en mono.
 - **Input**: borde punteado; al enfocar pasa a sólido en acento.
 - **Label**: variantes `field` (mono, discreta) e `inline` (para acompañar casillas).
 - **Checkbox**: icono `CheckIcon` de Radix.
-- **Tabs** + **TabsCount**: pestañas en mono; la activa con fondo `secondary` y contador en acento.
+- **Tabs** + **TabsCount**: pestañas en mono; la activa con fondo `secondary` y contador en acento. Cada pestaña lleva `hit-slop`.
 - **Kbd**: atajo con borde punteado; dentro de un botón principal toma el color del texto del botón.
 
 ### `components/ds`
@@ -161,7 +161,7 @@ Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (pieza
 - **GlyphBars**: barras horizontales con `█░`.
 - **IndexList / IndexEntry / IndexJump**: biblioteca A–Z con puntos guía y barra de letras. Ordena con las reglas del español (la Ñ después de la N, las tildes no separan).
 - **SiteIcon**: favicon o, si no hay o falla al cargar, la inicial. En oscuro lleva un fondo claro mínimo para que los favicons negros sigan viéndose.
-- **ThemeToggle**: sistema, claro u oscuro. El tema se aplica antes de pintar (`lib/theme.ts`), sin parpadeo.
+- **ThemeToggle**: sistema, claro u oscuro. El tema se aplica antes de pintar (`lib/theme.ts`), sin parpadeo. Los radios miden 28 px y llevan `hit-slop`.
 - **AccentPicker**: seis círculos con el color de cada acento (`radiogroup`, áreas de 44x44) y anillo en el elegido. Pone o quita `data-accent` en `<html>` y lo recuerda en `localStorage` (`indice-acento`). Va en Ajustes, en el marco `[ apariencia ]`, y en `/kit`.
 - **Toast**: aviso breve arriba, bajo la cabecera. Colores invertidos (`bg-foreground text-background`) para destacar sin sombra; etiqueta `[ hecho ]` o `[ error ]` en `primary-soft`. Se va solo a los 4 s y lo anuncia un lector de pantalla. Lo lanza `notify` de `LibraryProvider` (guardar y borrar enlaces).
 
@@ -176,6 +176,7 @@ Solo **Radix Icons** (`@radix-ui/react-icons`, 15×15, `currentColor`). Excepcio
 - Reservar el acento para etiquetas, datos, foco y la acción principal.
 - Escribir los datos con caracteres (`GlyphHeatmap`, `GlyphBars`).
 - Comprobar cada pantalla en claro, oscuro y a 375px.
+- Dar a todo control interactivo un área táctil de 44x44 px sin agrandarlo a la vista: clase `hit-slop` (utilidad de `app/globals.css`, pseudoelemento invisible centrado). El control tiene que ser `relative` o `absolute`. Si dos controles quedan a menos de 44 px de centro a centro, las zonas se solapan: se separan o se decide aparte, no se tapan.
 
 ### Don't
 - No usar colores de la paleta de Tailwind (`bg-zinc-50`) ni valores sueltos (`p-[13px]`): el lint lo bloquea.

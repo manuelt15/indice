@@ -79,6 +79,23 @@
   --radius-full: 9999px;
 }
 
+/*
+ * Área táctil mínima de 44x44 px (ui.md, punto 14) sin cambiar el tamaño visual: un
+ * pseudoelemento invisible, centrado, que crece hasta 2.75rem. El control debe estar
+ * posicionado (relative o absolute) para anclarlo. Es descendiente, así que el clic es suyo.
+ */
+@utility hit-slop {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+}
+
 :root {
   /* Primitivos: paleta de Manuel */
   --palette-primary-100: #c21d03;

@@ -69,7 +69,7 @@ function ThemeToggle({ className }: { className?: string }) {
           aria-label={label}
           title={label}
           onClick={() => choose(option)}
-          className="grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground aria-checked:bg-secondary aria-checked:text-foreground"
+          className="relative hit-slop grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground aria-checked:bg-secondary aria-checked:text-foreground"
         >
           <Icon aria-hidden />
         </button>

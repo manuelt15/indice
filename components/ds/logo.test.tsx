@@ -19,4 +19,11 @@ describe("giro del logo", () => {
     expect(tokens).toContain("duration-500")
     expect(tokens).toContain("ease-out-quint")
   })
+
+  it("el enlace lleva hit-slop y relative: zona pulsable de 44 px sin cambiar el tamaño visual", () => {
+    const enlace = html.match(/<a [^>]*>/)?.[0] ?? ""
+    const clases = (enlace.match(/class="([^"]*)"/)?.[1] ?? "").split(/\s+/)
+    expect(clases).toContain("hit-slop")
+    expect(clases).toContain("relative")
+  })
 })
