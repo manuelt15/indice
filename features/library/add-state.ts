@@ -41,10 +41,10 @@ type Enfocable = { isConnected: boolean; disabled?: boolean }
 /**
  * A dónde va el foco al cerrar, por orden: el elemento que lo tenía al abrir, el respaldo marcado
  * (el botón «Añadir enlace») y, como último recurso, `cuerpo`. Un candidato que ya no está conectado
- * o está `disabled` no se elige.
+ * o está `disabled` no se elige, ni tampoco `cuerpo` como origen (N sin nada enfocado): no es un destino útil.
  */
 export function destinoDeFoco<T extends Enfocable>(origen: T | null, respaldo: T | null, cuerpo: T): T {
-  for (const candidato of [origen, respaldo]) {
+  for (const candidato of [origen === cuerpo ? null : origen, respaldo]) {
     if (candidato && candidato.isConnected && !candidato.disabled) return candidato
   }
   return cuerpo

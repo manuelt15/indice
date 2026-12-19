@@ -31,6 +31,10 @@ describe("destinoDeFoco", () => {
     expect(destinoDeFoco({ isConnected: true, disabled: true, nombre: "off" }, respaldo, body)).toBe(respaldo)
   })
 
+  it("el cuerpo de la página nunca vale como origen (N sin nada enfocado): gana el respaldo", () => {
+    expect(destinoDeFoco(body, respaldo, body)).toBe(respaldo)
+  })
+
   it("un respaldo desconectado o disabled tampoco: queda body como último recurso", () => {
     expect(destinoDeFoco(null, { isConnected: false, nombre: "r" }, body)).toBe(body)
     expect(destinoDeFoco(null, { isConnected: true, disabled: true, nombre: "r" }, body)).toBe(body)
