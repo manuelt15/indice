@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { addLinkAction, previewLinkAction } from "@/features/library/actions"
 import type { InputVia } from "@/features/library/add-state"
+import { viaDeClick } from "@/features/library/add-state"
 import type { CategoryView } from "@/features/library/types"
 
 const NEW_CATEGORY = "__nueva__"
@@ -33,6 +34,7 @@ export function AddLinkDialog({
   initialUrl,
   categories,
   motion,
+  restoreFocus,
   onOpenChange,
   onSaved,
 }: {
@@ -41,19 +43,22 @@ export function AddLinkDialog({
   initialUrl: string
   categories: CategoryView[]
   motion: { enter: boolean; exit: boolean }
+  /** Dónde vuelve el foco al cerrar: este diálogo no tiene DialogTrigger al que devolverlo. */
+  restoreFocus: () => HTMLElement | null
   /** `via` solo se informa al cerrar con un origen conocido; sin él, hereda el de la apertura. */
   onOpenChange: (open: boolean, via?: InputVia) => void
   onSaved: (name: string) => void
 }) {
-  // Escape llega antes que onOpenChange(false): se recuerda para saber que fue el teclado.
-  const escape = React.useRef(false)
+  // Escape y Cerrar llegan antes que onOpenChange(false): se recuerda su origen.
+  // Sin ninguno de los dos (clic fuera) es puntero.
+  const cierre = React.useRef<InputVia | null>(null)
 
   return (
     <Dialog
       open={open}
       onOpenChange={(next) => {
-        const via: InputVia = escape.current ? "teclado" : "puntero"
-        escape.current = false
+        const via: InputVia = cierre.current ?? "puntero"
+        cierre.current = null
         onOpenChange(next, next ? undefined : via)
       }}
     >
@@ -61,8 +66,16 @@ export function AddLinkDialog({
         label="añadir enlace"
         animateEnter={motion.enter}
         animateExit={motion.exit}
+        closeInert={!open}
+        onCloseClick={(event) => {
+          cierre.current = viaDeClick(event)
+        }}
         onEscapeKeyDown={() => {
-          escape.current = true
+          cierre.current = "teclado"
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault()
+          restoreFocus()?.focus()
         }}
       >
         <AddLinkForm
@@ -259,14 +272,27 @@ function AddLinkForm({
             </p>
           ) : null}
 
-          <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false, "puntero")}>
-              Cancelar
-            </Button>
-            <Button type="submit" disabled={pending}>
-              Guardar
-            </Button>
-          </div>
+          <AddLinkActions pending={pending} onOpenChange={onOpenChange} />
     </form>
+  )
+}
+
+/** Cancelar y Guardar. Cancelar cierra como teclado o como puntero según cómo se activó. */
+export function AddLinkActions({
+  pending,
+  onOpenChange,
+}: {
+  pending: boolean
+  onOpenChange: (open: boolean, via?: InputVia) => void
+}) {
+  return (
+    <div className="flex justify-end gap-2">
+      <Button type="button" variant="outline" onClick={(event) => onOpenChange(false, viaDeClick(event))}>
+        Cancelar
+      </Button>
+      <Button type="submit" disabled={pending}>
+        Guardar
+      </Button>
+    </div>
   )
 }

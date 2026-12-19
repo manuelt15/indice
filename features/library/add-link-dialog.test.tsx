@@ -1,24 +1,38 @@
 import * as React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
+
+type Props = Record<string, unknown> & { children?: React.ReactNode; className?: string }
+
+// Radix monta el diálogo en un portal que no existe en el render de servidor: se sustituye por
+// elementos planos que conservan className y data-slot y guardan las props que reciben,
+// para poder invocar sus manejadores como lo haría Radix.
+const capturado = vi.hoisted(() => ({ root: [] as Props[], content: [] as Props[], close: [] as Props[] }))
 
 vi.mock("radix-ui", async () => {
   const React = await import("react")
-  const plano = (tag: string) => {
-    const Plano = ({ children, className, ...rest }: { children?: React.ReactNode; className?: string } & Record<string, unknown>) =>
-      React.createElement(tag, { className, "data-slot": rest["data-slot"] }, children)
+  const plano = (tag: string, guarda?: Props[]) => {
+    const Plano = (props: Props) => {
+      guarda?.push(props)
+      const { children, className } = props
+      return React.createElement(tag, { className, "data-slot": props["data-slot"] }, children)
+    }
     Plano.displayName = `Plano(${tag})`
     return Plano
+  }
+  const Root = (props: Props) => {
+    capturado.root.push(props)
+    return React.createElement(React.Fragment, null, props.children)
   }
   const pasa = ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children)
   return {
     Dialog: {
-      Root: pasa,
+      Root,
       Portal: pasa,
       Trigger: plano("button"),
-      Close: plano("button"),
+      Close: plano("button", capturado.close),
       Overlay: plano("div"),
-      Content: plano("div"),
+      Content: plano("div", capturado.content),
       Title: plano("h2"),
       Description: plano("p"),
     },
@@ -32,14 +46,16 @@ vi.mock("@/features/library/actions", () => ({
   previewLinkAction: async () => ({ ok: false }),
 }))
 
-import { AddLinkDialog } from "@/features/library/add-link-dialog"
+import { AddLinkActions, AddLinkDialog } from "@/features/library/add-link-dialog"
 
 function clases(html: string, slot: string): string {
   const etiqueta = html.match(new RegExp(`<div[^>]*data-slot="${slot}"[^>]*>`))?.[0] ?? ""
   return etiqueta.match(/class="([^"]*)"/)?.[1] ?? ""
 }
 
-function pinta(motion: { enter: boolean; exit: boolean }, open = true) {
+const alCerrar = vi.fn()
+
+function pinta(motion: { enter: boolean; exit: boolean }, open = true, restoreFocus: () => HTMLElement | null = () => null) {
   return renderToStaticMarkup(
     <AddLinkDialog
       open={open}
@@ -47,11 +63,19 @@ function pinta(motion: { enter: boolean; exit: boolean }, open = true) {
       initialUrl=""
       categories={[]}
       motion={motion}
-      onOpenChange={() => {}}
+      restoreFocus={restoreFocus}
+      onOpenChange={alCerrar}
       onSaved={() => {}}
     />
   )
 }
+
+beforeEach(() => {
+  capturado.root.length = 0
+  capturado.content.length = 0
+  capturado.close.length = 0
+  alCerrar.mockClear()
+})
 
 describe("diálogo de añadir enlace", () => {
   it("abierto y cerrado con teclado no lleva clases de animación", () => {
@@ -76,5 +100,75 @@ describe("diálogo de añadir enlace", () => {
   it("mientras sale (open=false) el formulario queda inerte: sin foco ni controles activos", () => {
     expect(pinta({ enter: true, exit: true }, false)).toMatch(/<form[^>]*\sinert=""/)
     expect(pinta({ enter: true, exit: true }, true)).not.toMatch(/<form[^>]*\sinert/)
+  })
+
+  it("mientras sale, el botón Cerrar (hermano del formulario) también queda inerte", () => {
+    pinta({ enter: true, exit: true }, false)
+    expect(capturado.close).toHaveLength(1)
+    expect(capturado.close[0].inert).toBe(true)
+  })
+
+  it("abierto, el botón Cerrar está activo", () => {
+    pinta({ enter: true, exit: true }, true)
+    expect(capturado.close[0].inert).toBeFalsy()
+  })
+
+  it("Cerrar activado con teclado (detail 0) cierra como teclado; con puntero (detail 1), como puntero", () => {
+    pinta({ enter: true, exit: true })
+    const cerrar = capturado.close[0].onClick as (e: { detail: number }) => void
+    const radixCierra = capturado.root[0].onOpenChange as (open: boolean) => void
+
+    cerrar({ detail: 0 })
+    radixCierra(false)
+    expect(alCerrar).toHaveBeenLastCalledWith(false, "teclado")
+
+    cerrar({ detail: 1 })
+    radixCierra(false)
+    expect(alCerrar).toHaveBeenLastCalledWith(false, "puntero")
+  })
+
+  it("clic fuera (sin pasar por Cerrar ni Escape) cierra como puntero, y Escape como teclado", () => {
+    pinta({ enter: true, exit: true })
+    const radixCierra = capturado.root[0].onOpenChange as (open: boolean) => void
+    radixCierra(false)
+    expect(alCerrar).toHaveBeenLastCalledWith(false, "puntero")
+
+    ;(capturado.content[0].onEscapeKeyDown as () => void)()
+    radixCierra(false)
+    expect(alCerrar).toHaveBeenLastCalledWith(false, "teclado")
+
+    // Una vez consumido, el siguiente cierre vuelve a ser puntero.
+    radixCierra(false)
+    expect(alCerrar).toHaveBeenLastCalledWith(false, "puntero")
+  })
+
+  it("al cerrar, el foco va al destino que decide restoreFocus y no al DialogTrigger que no existe", () => {
+    const destino = { focus: vi.fn() } as unknown as HTMLElement
+    pinta({ enter: true, exit: true }, true, () => destino)
+    const evento = { preventDefault: vi.fn() }
+    ;(capturado.content[0].onCloseAutoFocus as (e: typeof evento) => void)(evento)
+    expect(evento.preventDefault).toHaveBeenCalled()
+    expect(destino.focus).toHaveBeenCalled()
+  })
+})
+
+describe("botones del formulario de añadir", () => {
+  function cancelar(onOpenChange: (open: boolean, via?: "teclado" | "puntero") => void) {
+    const arbol = AddLinkActions({ pending: false, onOpenChange }) as React.ReactElement<{
+      children: React.ReactElement<{ onClick: (e: { detail: number }) => void }>[]
+    }>
+    return arbol.props.children[0].props.onClick
+  }
+
+  it("Cancelar con teclado (detail 0) cierra como teclado", () => {
+    const cerrar = vi.fn()
+    cancelar(cerrar)({ detail: 0 })
+    expect(cerrar).toHaveBeenCalledWith(false, "teclado")
+  })
+
+  it("Cancelar con puntero (detail 1) cierra como puntero", () => {
+    const cerrar = vi.fn()
+    cancelar(cerrar)({ detail: 1 })
+    expect(cerrar).toHaveBeenCalledWith(false, "puntero")
   })
 })

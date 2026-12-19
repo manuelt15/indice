@@ -29,6 +29,8 @@ function DialogContent({
   showCloseButton = true,
   animateEnter = true,
   animateExit = true,
+  closeInert = false,
+  onCloseClick,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   label?: string
@@ -37,6 +39,10 @@ function DialogContent({
   animateEnter?: boolean
   /** Salida con fundido. `false` para que se cierre al instante. */
   animateExit?: boolean
+  /** Deja el botón Cerrar inactivo y fuera del Tab: para el diálogo que sigue montado durante su salida. */
+  closeInert?: boolean
+  /** Se ejecuta al pulsar Cerrar, antes de que Radix cierre. */
+  onCloseClick?: React.MouseEventHandler<HTMLButtonElement>
 }) {
   const motion = dialogMotionClasses({ enter: animateEnter, exit: animateExit })
   return (
@@ -63,6 +69,8 @@ function DialogContent({
         {showCloseButton ? (
           <DialogPrimitive.Close
             data-slot="dialog-close"
+            inert={closeInert}
+            onClick={onCloseClick}
             className="absolute top-2 right-2 grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground"
           >
             <Cross2Icon aria-hidden />

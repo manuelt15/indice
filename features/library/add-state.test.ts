@@ -1,5 +1,30 @@
 import { describe, expect, it } from "vitest"
-import { ADD_CERRADO, addMotion, cerrarAdd, abrirAdd } from "@/features/library/add-state"
+import { ADD_CERRADO, addMotion, cerrarAdd, abrirAdd, destinoDeFoco, viaDeClick } from "@/features/library/add-state"
+
+describe("viaDeClick", () => {
+  it("un click que nace del teclado (Enter o Espacio) llega con detail 0 y es teclado", () => {
+    expect(viaDeClick({ detail: 0 })).toBe("teclado")
+  })
+
+  it("un click de puntero llega con detail 1 o más y es puntero", () => {
+    expect(viaDeClick({ detail: 1 })).toBe("puntero")
+    expect(viaDeClick({ detail: 2 })).toBe("puntero")
+  })
+})
+
+describe("destinoDeFoco", () => {
+  const body = { isConnected: true, nombre: "body" }
+
+  it("devuelve el elemento que tenía el foco si sigue en la página", () => {
+    const origen = { isConnected: true, nombre: "origen" }
+    expect(destinoDeFoco(origen, body)).toBe(origen)
+  })
+
+  it("devuelve body si el elemento ya no existe o no hubo ninguno", () => {
+    expect(destinoDeFoco({ isConnected: false, nombre: "viejo" }, body)).toBe(body)
+    expect(destinoDeFoco(null, body)).toBe(body)
+  })
+})
 
 describe("estado del diálogo de añadir", () => {
   it("abierto con N o al pegar (teclado) no anima ni la entrada ni la salida", () => {

@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Toast, type ToastMessage } from "@/components/ds/toast"
 import { AddLinkDialog } from "@/features/library/add-link-dialog"
-import { ADD_CERRADO, abrirAdd, addMotion, cerrarAdd, type AddState, type InputVia } from "@/features/library/add-state"
+import { ADD_CERRADO, abrirAdd, addMotion, cerrarAdd, destinoDeFoco, type AddState, type InputVia } from "@/features/library/add-state"
 import { SearchDialog } from "@/features/library/search-dialog"
 import type { CategoryView, LinkView } from "@/features/library/types"
 
@@ -46,6 +46,7 @@ export function LibraryProvider({
   const [searchOpen, setSearchOpen] = React.useState(false)
   const [add, setAdd] = React.useState<AddState>(ADD_CERRADO)
   const [toast, setToast] = React.useState<ToastMessage | null>(null)
+  const origenFoco = React.useRef<HTMLElement | null>(null)
 
   // Cada aviso nuevo reinicia la cuenta atrás; el anterior se sustituye.
   React.useEffect(() => {
@@ -58,6 +59,8 @@ export function LibraryProvider({
     () => ({
       openSearch: () => setSearchOpen(true),
       openAdd: (via, url = "") => {
+        // El foco vuelve aquí al cerrar: Añadir enlace no tiene DialogTrigger.
+        origenFoco.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
         setSearchOpen(false)
         setAdd((s) => abrirAdd(s, via, url))
       },
@@ -111,6 +114,7 @@ export function LibraryProvider({
         initialUrl={add.url}
         categories={categories}
         motion={addMotion(add)}
+        restoreFocus={() => destinoDeFoco(origenFoco.current, document.body)}
         onOpenChange={(open, via) => setAdd((s) => (open ? s : cerrarAdd(s, via)))}
         onSaved={(name) => value.notify(`«${name}» se ha guardado en tu índice.`)}
       />

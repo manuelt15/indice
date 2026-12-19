@@ -29,3 +29,13 @@ export function cerrarAdd(prev: AddState, via?: InputVia): AddState {
 export function addMotion(state: AddState): { enter: boolean; exit: boolean } {
   return { enter: state.openVia === "puntero", exit: state.closeVia === "puntero" }
 }
+
+/** Un click que nace del teclado (Enter, Espacio) llega con `detail === 0`; el de puntero, con 1 o más. */
+export function viaDeClick(event: { detail: number }): InputVia {
+  return event.detail === 0 ? "teclado" : "puntero"
+}
+
+/** A dónde vuelve el foco al cerrar: el elemento que lo tenía antes de abrir, o `respaldo` (body) si ya no existe. */
+export function destinoDeFoco<T extends { isConnected: boolean }>(previo: T | null, respaldo: T): T {
+  return previo && previo.isConnected ? previo : respaldo
+}

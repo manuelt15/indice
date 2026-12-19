@@ -3,6 +3,7 @@
 import { MagnifyingGlassIcon, PlusIcon } from "@radix-ui/react-icons"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
+import { viaDeClick } from "@/features/library/add-state"
 import { useLibrary } from "@/features/library/library-provider"
 
 export function SearchButton() {
@@ -28,7 +29,7 @@ export function SearchIconButton() {
 export function AddButton({ label = "Añadir enlace" }: { label?: string }) {
   const { openAdd } = useLibrary()
   return (
-    <Button variant="outline" onClick={() => openAdd("puntero")}>
+    <Button variant="outline" onClick={(event) => openAdd(viaDeClick(event))}>
       <PlusIcon />
       {label}
       <Kbd>N</Kbd>
