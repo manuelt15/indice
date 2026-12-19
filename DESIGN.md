@@ -132,11 +132,15 @@ No hay sombras. La profundidad la dan:
 ## Motion
 
 - Curva única: `ease-out-quint` (cubic-bezier(0.23, 1, 0.32, 1)).
+- Qué se anima y qué no depende de quién lo inicia: lo que se hace a diario con el teclado responde al instante y no anima. Las propiedades se nombran siempre (`transition-[...]`), nunca `transition` a secas ni `transition-all`.
+- Búsqueda (⌘K): abre y cierra sin animación, overlay incluido, se abra con teclado o con el botón (`animateEnter={false} animateExit={false}` en `DialogContent`). Los demás diálogos conservan fundido y `slide-in-from-top-2` de 150 ms.
+- Añadir enlace: abierto con N o al pegar una URL, aparece al instante; con el botón entra con fundido y desplazamiento. Se cierra al instante con Escape; con puntero (clic fuera, cerrar, cancelar) o al guardar tras abrirlo con puntero sale con fundido de 150 ms, sin desplazamiento. Entrada y salida se deciden por separado (`features/library/add-state.ts`).
 - Hover y cambios de color: `duration-150`.
-- Pulsar un botón: `active:scale-97`.
-- Giro del logo al pasar el ratón: `duration-500`, -30°.
-- Aviso (Toast): entra bajando con fundido y `zoom-in-95` en `duration-250`; sale subiendo con fundido en `duration-150`.
-- Todo respeta `prefers-reduced-motion`.
+- Pulsar un botón: `scale` a 0,97 (`active:not-focus-visible:scale-97`) en 150 ms, solo con puntero; activar con el teclado no escala. El botón transiciona `scale`, `background-color`, `border-color` y `color`.
+- Pestañas: el cambio con teclado es instantáneo (`focus-visible:transition-none`); el hover con puntero conserva `transition-colors` de 150 ms.
+- Giro del logo al pasar el ratón: `duration-500`, -30°, solo con puntero fino (`@media (hover: hover) and (pointer: fine)`). Es la excepción documentada a los 150 ms y no se acorta.
+- Aviso (Toast): transiciones CSS interrumpibles, no keyframes. Entra con `opacity` 0 a 1, `translateY(-12px)` a 0 y `scale(.95)` a 1 en `duration-250` (con `@starting-style`); sale con `opacity` 1 a 0 y `translateY` a -8px en `duration-150`. Un aviso que sustituye a otro cambia el contenido sin remontar la caja y la transición sigue desde donde está.
+- Todo respeta `prefers-reduced-motion` (regla global en `app/globals.css`).
 
 ## Components
 

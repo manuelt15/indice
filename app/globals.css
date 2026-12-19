@@ -65,6 +65,10 @@
 
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 
+  /* Propiedades que transiciona cada pieza: nunca `transition` genérico ni `all`. */
+  --transition-property-press: scale, background-color, border-color, color;
+  --transition-property-aviso: opacity, translate, scale;
+
   /* Alto máximo de un diálogo: deja ver la página detrás. */
   --spacing-dialog: 80dvh;
 

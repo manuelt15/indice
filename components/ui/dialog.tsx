@@ -4,6 +4,7 @@ import * as React from "react"
 import { Cross2Icon } from "@radix-ui/react-icons"
 import { cn } from "cn"
 import { Dialog as DialogPrimitive } from "radix-ui"
+import { dialogMotionClasses } from "@/lib/dialog-motion"
 
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -26,18 +27,29 @@ function DialogContent({
   children,
   label,
   showCloseButton = true,
+  animateEnter = true,
+  animateExit = true,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Content> & { label?: string; showCloseButton?: boolean }) {
+}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  label?: string
+  showCloseButton?: boolean
+  /** Entrada con fundido y desplazamiento. `false` para lo que se abre con teclado a diario. */
+  animateEnter?: boolean
+  /** Salida con fundido. `false` para que se cierre al instante. */
+  animateExit?: boolean
+}) {
+  const motion = dialogMotionClasses({ enter: animateEnter, exit: animateExit })
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
-        className="fixed inset-0 z-50 bg-overlay duration-150 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0"
+        className={cn("fixed inset-0 z-50 bg-overlay", motion.overlay)}
       />
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed inset-x-4 top-20 z-50 mx-auto flex max-h-dialog max-w-xl flex-col border border-dotted border-border bg-background text-foreground duration-150 ease-out-quint outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-2",
+          "fixed inset-x-4 top-20 z-50 mx-auto flex max-h-dialog max-w-xl flex-col border border-dotted border-border bg-background text-foreground outline-none",
+          motion.content,
           className
         )}
         {...props}
