@@ -1,5 +1,30 @@
 import { describe, expect, it } from "vitest";
-import { ACCENTS, ACCENT_STORAGE_KEY, isAccent, isThemeMode, resolveDark, themeInitScript } from "@/lib/theme";
+import { ACCENTS, ACCENT_STORAGE_KEY, isAccent, isThemeMode, nextAccent, resolveDark, themeInitScript } from "@/lib/theme";
+
+describe("nextAccent (teclado del selector)", () => {
+  it("derecha y abajo avanzan al siguiente", () => {
+    expect(nextAccent("naranja", "ArrowRight")).toBe("azul");
+    expect(nextAccent("azul", "ArrowDown")).toBe("violeta");
+  });
+
+  it("izquierda y arriba retroceden al anterior", () => {
+    expect(nextAccent("violeta", "ArrowLeft")).toBe("azul");
+    expect(nextAccent("azul", "ArrowUp")).toBe("naranja");
+  });
+
+  it("vuelve al principio desde el final y al final desde el principio", () => {
+    expect(nextAccent("cian", "ArrowRight")).toBe("naranja");
+    expect(nextAccent("cian", "ArrowDown")).toBe("naranja");
+    expect(nextAccent("naranja", "ArrowLeft")).toBe("cian");
+    expect(nextAccent("naranja", "ArrowUp")).toBe("cian");
+  });
+
+  it("otra tecla no hace nada", () => {
+    expect(nextAccent("azul", "Tab")).toBeNull();
+    expect(nextAccent("azul", "a")).toBeNull();
+    expect(nextAccent("azul", " ")).toBeNull();
+  });
+});
 
 describe("tema", () => {
   it("resuelve el modo sistema según la preferencia del navegador", () => {

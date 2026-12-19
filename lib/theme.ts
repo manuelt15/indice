@@ -22,6 +22,17 @@ export function isAccent(value: unknown): value is Accent {
 }
 
 /**
+ * Teclado de un grupo de radios: derecha/abajo avanzan, izquierda/arriba retroceden,
+ * con vuelta entre extremos. Devuelve null si la tecla no hace nada.
+ */
+export function nextAccent(current: Accent, key: string): Accent | null {
+  const step = key === "ArrowRight" || key === "ArrowDown" ? 1 : key === "ArrowLeft" || key === "ArrowUp" ? -1 : 0;
+  if (step === 0) return null;
+  const i = ACCENTS.indexOf(current);
+  return ACCENTS[(i + step + ACCENTS.length) % ACCENTS.length];
+}
+
+/**
  * Se ejecuta en <head> antes de pintar para evitar el parpadeo de tema.
  * Deja o quita la clase .dark en <html> y pone data-accent solo si el valor guardado
  * está en la lista blanca; los tokens hacen el resto. Un único script: proxy.ts

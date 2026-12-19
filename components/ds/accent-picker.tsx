@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "cn"
-import { ACCENT_STORAGE_KEY, isAccent, type Accent } from "@/lib/theme"
+import { ACCENT_STORAGE_KEY, isAccent, nextAccent, type Accent } from "@/lib/theme"
 
 const OPTIONS: { accent: Accent; label: string; swatch: string }[] = [
   { accent: "naranja", label: "Naranja", swatch: "bg-swatch-naranja" },
@@ -43,6 +43,7 @@ function subscribe(onChange: () => void) {
 /** Selector del color de acento. Se recuerda en este navegador. */
 function AccentPicker({ className }: { className?: string }) {
   const current = React.useSyncExternalStore(subscribe, readStoredAccent, () => "naranja" as Accent)
+  const refs = React.useRef<Partial<Record<Accent, HTMLButtonElement | null>>>({})
 
   // Otra pestaña puede haber cambiado el acento: se sincroniza el atributo con lo guardado.
   React.useEffect(() => {
@@ -59,17 +60,30 @@ function AccentPicker({ className }: { className?: string }) {
     window.dispatchEvent(new Event(ACCENT_EVENT))
   }
 
+  function onKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, accent: Accent) {
+    const next = nextAccent(accent, event.key)
+    if (!next) return
+    event.preventDefault()
+    choose(next)
+    refs.current[next]?.focus()
+  }
+
   return (
     <div role="radiogroup" aria-label="Color de acento" className={cn("flex flex-wrap items-center", className)}>
       {OPTIONS.map(({ accent, label, swatch }) => (
         <button
           key={accent}
+          ref={(el) => {
+            refs.current[accent] = el
+          }}
           type="button"
           role="radio"
           aria-checked={current === accent}
           aria-label={label}
           title={label}
+          tabIndex={current === accent ? 0 : -1}
           onClick={() => choose(accent)}
+          onKeyDown={(event) => onKeyDown(event, accent)}
           className="group grid size-11 place-items-center rounded-full"
         >
           <span className="grid size-8 place-items-center rounded-full border-2 border-transparent transition-colors duration-150 ease-out-quint group-hover:border-faint group-aria-checked:border-muted-foreground">
