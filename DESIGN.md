@@ -147,7 +147,7 @@ No hay sombras. La profundidad la dan:
 Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (piezas propias de índice). Las variantes se definen con `cva` dentro del componente; `@shadcn/lint` impide cambiar su estilo desde fuera (solo se permite layout: márgenes, ancho, posición).
 
 ### `components/ui`
-- **Button**: variantes `default` (relleno de acento), `outline` (borde punteado), `ghost`, `destructive` (borde punteado en rojo, sin relleno), `link`. Tamaños `default` (h-9, 36 px), `sm` (h-7, 28 px), `icon` (size-8, 32 px): el tamaño visual no cambia, el área táctil es de 44x44 con `hit-slop`. Texto en mono.
+- **Button**: variantes `default` (relleno de acento), `outline` (borde punteado), `ghost`, `destructive` (borde punteado en rojo, sin relleno), `link`. Tamaños `default` (h-9, 36 px), `sm` (h-7, 28 px), `icon` (size-8, 32 px): el tamaño visual no cambia, el área táctil se pide con la variante `slop`: `both` (por defecto, 44x44 con `hit-slop`), `y` (solo alto, para filas con vecinos a menos de 12 px en horizontal), `gap-1.5`/`gap-2`/`gap-2.5` (crece la mitad del hueco por lado, tope 44) y `none` (filas apiladas sin hueco, como Fijar/Borrar). Texto en mono.
 - **Input**: borde punteado; al enfocar pasa a sólido en acento.
 - **Label**: variantes `field` (mono, discreta) e `inline` (para acompañar casillas).
 - **Checkbox**: icono `CheckIcon` de Radix.
@@ -176,7 +176,7 @@ Solo **Radix Icons** (`@radix-ui/react-icons`, 15×15, `currentColor`). Excepcio
 - Reservar el acento para etiquetas, datos, foco y la acción principal.
 - Escribir los datos con caracteres (`GlyphHeatmap`, `GlyphBars`).
 - Comprobar cada pantalla en claro, oscuro y a 375px.
-- Dar a todo control interactivo un área táctil de 44x44 px sin agrandarlo a la vista: clase `hit-slop` (utilidad de `app/globals.css`, pseudoelemento invisible centrado). El control tiene que ser `relative` o `absolute`. Si dos controles quedan a menos de 44 px de centro a centro, las zonas se solapan: se separan o se decide aparte, no se tapan.
+- Dar a todo control interactivo un área táctil de 44x44 px sin agrandarlo a la vista: clase `hit-slop` (utilidad de `app/globals.css`, pseudoelemento invisible centrado). El control tiene que ser `relative` o `absolute`. Una zona ampliada nunca cruza la mitad del hueco que la separa de otro control: con vecinos a menos de 12 px se usa `slop` `y`, `gap-N` o `none`, aunque el control se quede por debajo de 44 en un eje (se anota y lo decide Manuel; separar o rediseñar no se hace por cuenta propia).
 
 ### Don't
 - No usar colores de la paleta de Tailwind (`bg-zinc-50`) ni valores sueltos (`p-[13px]`): el lint lo bloquea.

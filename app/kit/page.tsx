@@ -35,6 +35,8 @@ import { Input } from "@/components/ui/input"
 import { Kbd } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsCount, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { LibraryProvider } from "@/features/library/library-provider"
+import { LinkActions } from "@/features/library/link-actions"
 import { SAMPLE_LINKS, sampleHeatWeeks } from "@/lib/sample-links"
 
 export const metadata: Metadata = {
@@ -251,6 +253,17 @@ export default function KitPage() {
                 Sin favicon se muestra la inicial.
               </div>
             </div>
+          </Frame>
+
+          <Frame label="acciones de fila" className="md:col-span-2">
+            <LibraryProvider links={[]} categories={[]}>
+              <IndexList
+                items={SAMPLE_LINKS.filter((l) => l.name.startsWith("M")).map((l) => ({
+                  ...l,
+                  actions: <LinkActions id={`kit-${l.id}`} name={l.name} pinned={false} />,
+                }))}
+              />
+            </LibraryProvider>
           </Frame>
 
           <Frame label="índice A–Z" className="md:col-span-2">

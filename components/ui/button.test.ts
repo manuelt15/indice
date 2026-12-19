@@ -22,6 +22,40 @@ describe("área táctil del botón", () => {
   })
 })
 
+describe("variantes de área táctil que no roban clics al vecino", () => {
+  const tokens = (slop: "both" | "y" | "none" | "gap-1.5" | "gap-2" | "gap-2.5") =>
+    buttonVariants({ size: "icon", slop }).split(/\s+/)
+
+  it("por defecto amplía en los dos ejes", () => {
+    expect(tokens("both")).toContain("hit-slop")
+  })
+
+  it("none: ninguna clase de área táctil (filas apiladas sin hueco)", () => {
+    expect(tokens("none").filter((t) => t.startsWith("hit-slop"))).toEqual([])
+  })
+
+  it("y: solo amplía en vertical, nunca hit-slop completo", () => {
+    expect(tokens("y")).toContain("hit-slop-y")
+    expect(tokens("y")).not.toContain("hit-slop")
+  })
+
+  for (const gap of ["1.5", "2", "2.5"] as const) {
+    it(`gap-${gap}: la zona crece como mucho la mitad del hueco por lado`, () => {
+      expect(tokens(`gap-${gap}`)).toContain(`hit-slop-gap-${gap}`)
+      expect(tokens(`gap-${gap}`)).not.toContain("hit-slop")
+    })
+  }
+
+  it("globals.css define hit-slop-y (solo alto) y hit-slop-gap-* (hueco/2 por lado)", () => {
+    const y = css.match(/@utility hit-slop-y\s*\{([\s\S]*?)\n\}/)?.[1] ?? ""
+    expect(y).toContain("height: max(100%, 2.75rem)")
+    expect(y).toContain("width: 100%")
+    const gap = css.match(/@utility hit-slop-gap-\*\s*\{([\s\S]*?)\n\}/)?.[1] ?? ""
+    expect(gap).toContain("--value(number)")
+    expect(gap).toContain("2.75rem")
+  })
+})
+
 describe("movimiento del botón", () => {
   it("transition-press transiciona exactamente scale, background-color, border-color y color, dentro de @theme inline", () => {
     expect(tema).not.toBe("")

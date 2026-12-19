@@ -20,7 +20,7 @@ export function SearchButton() {
 export function SearchIconButton() {
   const { openSearch } = useLibrary()
   return (
-    <Button size="icon" variant="ghost" aria-label="Buscar (⌘K)" title="Buscar (⌘K)" onClick={openSearch}>
+    <Button size="icon" slop="y" variant="ghost" aria-label="Buscar (⌘K)" title="Buscar (⌘K)" onClick={openSearch}>
       <MagnifyingGlassIcon />
     </Button>
   )

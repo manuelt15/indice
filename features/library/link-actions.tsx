@@ -27,21 +27,20 @@ export function LinkActions({ id, name, pinned }: { id: string; name: string; pi
 
   if (confirming) {
     return (
-      <div data-confirming className="flex items-center gap-1">
-        <Button size="sm" variant="destructive" disabled={pending} onClick={() => run(() => deleteLinkAction(id), `«${name}» se ha borrado de tu índice.`)}>
-          Borrar
-        </Button>
-        <Button size="sm" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>
-          No
-        </Button>
-      </div>
+      <ConfirmDelete
+        pending={pending}
+        onDelete={() => run(() => deleteLinkAction(id), `«${name}» se ha borrado de tu índice.`)}
+        onCancel={() => setConfirming(false)}
+      />
     )
   }
 
+  // Las filas del índice van apiladas sin hueco y Fijar/Borrar pegados: ninguna zona ampliada cabe sin pisar al vecino.
   return (
     <div className="flex items-center">
       <Button
         size="icon"
+        slop="none"
         variant="ghost"
         disabled={pending}
         aria-label={pinned ? `Quitar ${name} de fijados` : `Fijar ${name}`}
@@ -50,8 +49,22 @@ export function LinkActions({ id, name, pinned }: { id: string; name: string; pi
       >
         {pinned ? <DrawingPinFilledIcon /> : <DrawingPinIcon />}
       </Button>
-      <Button size="icon" variant="ghost" disabled={pending} aria-label={`Borrar ${name}`} onClick={() => setConfirming(true)}>
+      <Button size="icon" slop="none" variant="ghost" disabled={pending} aria-label={`Borrar ${name}`} onClick={() => setConfirming(true)}>
         <TrashIcon />
+      </Button>
+    </div>
+  )
+}
+
+/** Confirmación de borrado en la propia fila: sin hueco vertical ni horizontal para ampliar. */
+export function ConfirmDelete({ pending, onDelete, onCancel }: { pending: boolean; onDelete: () => void; onCancel: () => void }) {
+  return (
+    <div data-confirming className="flex items-center gap-1">
+      <Button size="sm" slop="none" variant="destructive" disabled={pending} onClick={onDelete}>
+        Borrar
+      </Button>
+      <Button size="sm" slop="none" variant="ghost" disabled={pending} onClick={onCancel}>
+        No
       </Button>
     </div>
   )

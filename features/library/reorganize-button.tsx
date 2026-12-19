@@ -39,10 +39,10 @@ export function ReorganizeButton() {
       {confirming ? (
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-sm text-body">Se reclasifican todos tus enlaces. Tus carpetas antiguas se guardan como tags.</p>
-          <Button size="sm" disabled={pending} onClick={run}>
+          <Button size="sm" slop="gap-2" disabled={pending} onClick={run}>
             {pending ? "Reorganizando…" : "Sí, reorganizar"}
           </Button>
-          <Button size="sm" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>
+          <Button size="sm" slop="gap-2" variant="ghost" disabled={pending} onClick={() => setConfirming(false)}>
             Cancelar
           </Button>
         </div>

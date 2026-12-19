@@ -98,11 +98,11 @@ export function ImportFlow() {
             </p>
           ) : null}
           <div className="flex flex-wrap gap-2.5">
-            <Button onClick={startImport} disabled={pending}>
+            <Button slop="gap-2.5" onClick={startImport} disabled={pending}>
               <UploadIcon />
               {pending ? "Importando…" : `Importar ${plural(bookmarks.length, "enlace", "enlaces")}`}
             </Button>
-            <Button variant="outline" disabled={pending} onClick={() => setState({ kind: "idle" })}>
+            <Button variant="outline" slop="gap-2.5" disabled={pending} onClick={() => setState({ kind: "idle" })}>
               Elegir otro archivo
             </Button>
           </div>

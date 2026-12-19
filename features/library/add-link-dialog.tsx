@@ -294,10 +294,10 @@ export function AddLinkActions({
 }) {
   return (
     <div className="flex justify-end gap-2">
-      <Button type="button" variant="outline" onClick={(event) => onOpenChange(false, viaDeClick(event))}>
+      <Button type="button" variant="outline" slop="y" onClick={(event) => onOpenChange(false, viaDeClick(event))}>
         Cancelar
       </Button>
-      <Button type="submit" disabled={pending}>
+      <Button type="submit" slop="y" disabled={pending}>
         Guardar
       </Button>
     </div>

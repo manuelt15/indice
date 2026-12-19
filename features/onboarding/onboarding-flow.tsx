@@ -160,10 +160,10 @@ export function OnboardingFlow({ initialName }: { initialName: string }) {
             Atrás
           </Button>
           <div className="flex flex-wrap justify-end gap-2.5">
-            <Button type="button" variant="outline" onClick={() => finish("app")} disabled={pending}>
+            <Button type="button" variant="outline" slop="gap-2.5" onClick={() => finish("app")} disabled={pending}>
               Empezar vacío
             </Button>
-            <Button type="button" onClick={() => finish("importar")} disabled={pending}>
+            <Button type="button" slop="gap-2.5" onClick={() => finish("importar")} disabled={pending}>
               <UploadIcon />
               Importar de Chrome
             </Button>

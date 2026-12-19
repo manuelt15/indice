@@ -51,9 +51,9 @@ export default function Home() {
         <div className="mx-auto flex h-13 max-w-5xl items-center gap-4 px-5">
           <Logo />
           <nav aria-label="Navegación principal" className="ml-auto flex items-center gap-2">
-            <span className="hidden sm:block"><Button asChild variant="ghost"><Link href="#ejemplo">Ver un ejemplo</Link></Button></span>
+            <span className="hidden sm:block"><Button asChild variant="ghost" slop="y"><Link href="#ejemplo">Ver un ejemplo</Link></Button></span>
             <ThemeToggle />
-            <Button asChild size="sm"><Link href="/entrar">Entrar</Link></Button>
+            <Button asChild size="sm" slop="y"><Link href="/entrar">Entrar</Link></Button>
           </nav>
         </div>
       </header>
@@ -68,8 +68,8 @@ export default function Home() {
             Importa los marcadores de Chrome, deja que se clasifiquen y encuentra cualquiera desde el buscador. Tus enlaces son solo tuyos.
           </p>
           <div className="flex flex-wrap gap-2.5">
-            <Button asChild><Link href="/entrar">Crear cuenta gratis</Link></Button>
-            <Button asChild variant="outline"><Link href="#ejemplo">Ver un ejemplo</Link></Button>
+            <Button asChild slop="gap-2.5"><Link href="/entrar">Crear cuenta gratis</Link></Button>
+            <Button asChild variant="outline" slop="gap-2.5"><Link href="#ejemplo">Ver un ejemplo</Link></Button>
           </div>
         </section>
 

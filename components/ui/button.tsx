@@ -15,14 +15,28 @@ const buttonVariants = cva(
         link: "border-transparent bg-transparent text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "hit-slop h-9 px-3.5 text-xs",
-        sm: "hit-slop h-7 px-2.5 text-2xs",
-        icon: "hit-slop size-8",
+        default: "h-9 px-3.5 text-xs",
+        sm: "h-7 px-2.5 text-2xs",
+        icon: "size-8",
+      },
+      /**
+       * Área táctil de 44 px sin pisar al vecino. `both` para un control aislado; `y` si el hueco
+       * horizontal es menor de 12 px; `gap-N` si hay vecinos en los dos ejes (crece la mitad del
+       * hueco por lado); `none` si no hay hueco en ningún eje (filas apiladas).
+       */
+      slop: {
+        both: "hit-slop",
+        y: "hit-slop-y",
+        "gap-1.5": "hit-slop-gap-1.5",
+        "gap-2": "hit-slop-gap-2",
+        "gap-2.5": "hit-slop-gap-2.5",
+        none: "",
       },
     },
     defaultVariants: {
       variant: "default",
       size: "default",
+      slop: "both",
     },
   }
 )
@@ -31,6 +45,7 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  slop = "both",
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> &
@@ -44,7 +59,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, slop, className }))}
       {...props}
     />
   )

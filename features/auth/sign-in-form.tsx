@@ -115,11 +115,11 @@ export function SignInForm({ emailCodes = true }: { emailCodes?: boolean }) {
             Entrar
           </Button>
           <div className="flex flex-wrap gap-2">
-            <Button type="button" size="sm" variant="outline" onClick={() => setStep({ kind: "start" })}>
+            <Button type="button" size="sm" slop="gap-2" variant="outline" onClick={() => setStep({ kind: "start" })}>
               <ArrowLeftIcon />
               Cambiar correo
             </Button>
-            <Button type="button" size="sm" variant="outline" disabled={pending} onClick={sendCode}>
+            <Button type="button" size="sm" slop="gap-2" variant="outline" disabled={pending} onClick={sendCode}>
               <ReloadIcon />
               Reenviar código
             </Button>

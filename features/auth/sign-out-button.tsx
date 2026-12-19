@@ -11,6 +11,7 @@ export function SignOutButton() {
     <Button
       type="button"
       size="icon"
+      slop="y"
       variant="ghost"
       aria-label="Cerrar sesión"
       title="Cerrar sesión"

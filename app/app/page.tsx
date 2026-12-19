@@ -57,7 +57,7 @@ export default async function AppPage() {
           <div className="ml-auto flex items-center gap-2">
             <SearchIconButton />
             <ThemeToggle />
-            <Button asChild variant="ghost" size="icon">
+            <Button asChild variant="ghost" size="icon" slop="y">
               <Link href="/ajustes" aria-label="Ajustes" title="Ajustes">
                 <GearIcon />
               </Link>

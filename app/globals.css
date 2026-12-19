@@ -96,6 +96,36 @@
   }
 }
 
+/* Solo en vertical: para controles con vecinos a menos de 12 px en horizontal (la fila de la cabecera). */
+@utility hit-slop-y {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: max(100%, 2.75rem);
+    translate: -50% -50%;
+  }
+}
+
+/*
+ * En los dos ejes, pero sin cruzar la mitad del hueco que separa al control de su vecino:
+ * hit-slop-gap-2 = hueco de 2 unidades (0.5rem), así que crece 0.25rem por lado como mucho.
+ * Nunca pasa de 2.75rem.
+ */
+@utility hit-slop-gap-* {
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, min(2.75rem, calc(100% + --value(number) * 0.25rem)));
+    height: max(100%, min(2.75rem, calc(100% + --value(number) * 0.25rem)));
+    translate: -50% -50%;
+  }
+}
+
 :root {
   /* Primitivos: paleta de Manuel */
   --palette-primary-100: #c21d03;

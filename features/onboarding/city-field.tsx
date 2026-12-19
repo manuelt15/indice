@@ -69,7 +69,7 @@ export function CityField({
                 <ul aria-label="Ciudades sugeridas" className="flex flex-wrap gap-1.5">
                   {results.map((option) => (
                     <li key={`${option.name}-${option.countryCode}-${option.lat}`}>
-                      <Button type="button" size="sm" variant="outline" onClick={() => onChange(option)}>
+                      <Button type="button" size="sm" slop="gap-1.5" variant="outline" onClick={() => onChange(option)}>
                         {cityLabel(option)}
                       </Button>
                     </li>
