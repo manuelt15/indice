@@ -38,6 +38,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Maqueta HTML de referencia, no es código de la app.
     "docs/**",
+    // Skills de agentes, ignoradas por git: no son código de la app.
+    ".agents/**",
   ]),
 ]);
 
