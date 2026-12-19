@@ -1,4 +1,6 @@
 import { createElement } from "react"
+import { NextRequest } from "next/server"
+import { proxy } from "@/proxy"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -61,5 +63,20 @@ describe("cadenas de style que Radix pinta en el HTML", () => {
     const html = renderToStaticMarkup(createElement(Checkbox, { id: "c" }))
     const estilos = [...html.matchAll(/ style="([^"]*)"/g)].map((m) => m[1])
     for (const e of estilos) expect(STYLE_ATTR_STRINGS).toContain(e)
+  })
+})
+
+describe("proxy: política de producción", () => {
+  it("la cabecera CSP de producción lleva style-src-attr con hashes y sin unsafe-inline en estilos", () => {
+    const res = proxy(new NextRequest("http://127.0.0.1:3005/kit"))
+    const policy = res.headers.get("Content-Security-Policy") ?? ""
+    const estilos = policy.split("; ").filter((d) => d.startsWith("style-src"))
+    const attr = estilos.find((d) => d.startsWith("style-src-attr ")) ?? ""
+    expect(attr).toContain("'unsafe-hashes'")
+    expect(attr).toContain("'sha256-MtxTLcyxVEJFNLEIqbVTaqR4WWr0+lYSZ78AzGmNsuA='")
+    expect(attr).toContain("'sha256-PhrR5O1xWiklTp5YfH8xWeig83Y/rhbrdb5whLn1pSg='")
+    expect(attr).toContain("'sha256-2cnE1GtP/E924RqY1dke4GjgMTwo242VoJSnZn4Jdcw='")
+    expect(estilos.length).toBeGreaterThanOrEqual(2)
+    for (const d of estilos) expect(d).not.toContain("'unsafe-inline'")
   })
 })
