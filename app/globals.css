@@ -36,6 +36,14 @@
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
 
+  /* Puntos del selector de acento (bg-swatch-azul…) */
+  --color-swatch-naranja: var(--swatch-naranja);
+  --color-swatch-azul: var(--swatch-azul);
+  --color-swatch-violeta: var(--swatch-violeta);
+  --color-swatch-magenta: var(--swatch-magenta);
+  --color-swatch-verde: var(--swatch-verde);
+  --color-swatch-cian: var(--swatch-cian);
+
   /* Colores de marca de terceros: solo para sus logos oficiales en el login. */
   --color-google-red: #ea4335;
   --color-google-blue: #4285f4;
@@ -88,6 +96,36 @@
   --palette-dark-300: #222020;
   --palette-dark-mute: #8f8b8b;
   --palette-dark-soft: #5a2414;
+  /* Primitivos de los acentos elegibles: 100 claro, 200 oscuro, 300 suave claro, 400 suave oscuro.
+     El naranja es --palette-primary-* y --palette-dark-soft. */
+  --palette-azul-100: #1d4ed8;
+  --palette-azul-200: #6b9bff;
+  --palette-azul-300: #bcd0ff;
+  --palette-azul-400: #1a2a55;
+  --palette-violeta-100: #6d28d9;
+  --palette-violeta-200: #a78bfa;
+  --palette-violeta-300: #d9c8ff;
+  --palette-violeta-400: #33215e;
+  --palette-magenta-100: #be185d;
+  --palette-magenta-200: #f472b6;
+  --palette-magenta-300: #ffc1dc;
+  --palette-magenta-400: #5a1a37;
+  --palette-verde-100: #15803d;
+  --palette-verde-200: #4ade80;
+  --palette-verde-300: #b5ecc6;
+  --palette-verde-400: #163f26;
+  --palette-cian-100: #0e7490;
+  --palette-cian-200: #22d3ee;
+  --palette-cian-300: #b3ecf7;
+  --palette-cian-400: #11404b;
+
+  /* Puntos del selector de acento: el primary de cada uno en el tema activo */
+  --swatch-naranja: var(--palette-primary-100);
+  --swatch-azul: var(--palette-azul-100);
+  --swatch-violeta: var(--palette-violeta-100);
+  --swatch-magenta: var(--palette-magenta-100);
+  --swatch-verde: var(--palette-verde-100);
+  --swatch-cian: var(--palette-cian-100);
 
   /* Semánticos, tema claro */
   --background: var(--palette-bg-100);
@@ -138,7 +176,70 @@
   --input: var(--palette-text-200);
   --ring: var(--palette-primary-200);
   --overlay: rgb(0 0 0 / 0.6);
+  --swatch-naranja: var(--palette-primary-200);
+  --swatch-azul: var(--palette-azul-200);
+  --swatch-violeta: var(--palette-violeta-200);
+  --swatch-magenta: var(--palette-magenta-200);
+  --swatch-verde: var(--palette-verde-200);
+  --swatch-cian: var(--palette-cian-200);
   color-scheme: dark;
+}
+
+/*
+ * Acento elegido (data-accent en <html>, lo pone lib/theme.ts). Solo cambia primary, ring y
+ * primary-soft; destructive se queda en naranja. Sin atributo, o con naranja, no hay override.
+ * Ojo con la especificidad: [data-accent] (0,1,0) iguala a .dark, por eso va después; el oscuro
+ * necesita .dark[data-accent] (0,2,0). Nunca se antepone :root al selector, porque ganaría a .dark.
+ */
+[data-accent="azul"] {
+  --primary: var(--palette-azul-100);
+  --ring: var(--palette-azul-100);
+  --primary-soft: var(--palette-azul-300);
+}
+.dark[data-accent="azul"] {
+  --primary: var(--palette-azul-200);
+  --ring: var(--palette-azul-200);
+  --primary-soft: var(--palette-azul-400);
+}
+[data-accent="violeta"] {
+  --primary: var(--palette-violeta-100);
+  --ring: var(--palette-violeta-100);
+  --primary-soft: var(--palette-violeta-300);
+}
+.dark[data-accent="violeta"] {
+  --primary: var(--palette-violeta-200);
+  --ring: var(--palette-violeta-200);
+  --primary-soft: var(--palette-violeta-400);
+}
+[data-accent="magenta"] {
+  --primary: var(--palette-magenta-100);
+  --ring: var(--palette-magenta-100);
+  --primary-soft: var(--palette-magenta-300);
+}
+.dark[data-accent="magenta"] {
+  --primary: var(--palette-magenta-200);
+  --ring: var(--palette-magenta-200);
+  --primary-soft: var(--palette-magenta-400);
+}
+[data-accent="verde"] {
+  --primary: var(--palette-verde-100);
+  --ring: var(--palette-verde-100);
+  --primary-soft: var(--palette-verde-300);
+}
+.dark[data-accent="verde"] {
+  --primary: var(--palette-verde-200);
+  --ring: var(--palette-verde-200);
+  --primary-soft: var(--palette-verde-400);
+}
+[data-accent="cian"] {
+  --primary: var(--palette-cian-100);
+  --ring: var(--palette-cian-100);
+  --primary-soft: var(--palette-cian-300);
+}
+.dark[data-accent="cian"] {
+  --primary: var(--palette-cian-200);
+  --ring: var(--palette-cian-200);
+  --primary-soft: var(--palette-cian-400);
 }
 
 @layer base {
