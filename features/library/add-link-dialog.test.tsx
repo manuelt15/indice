@@ -142,13 +142,15 @@ describe("diálogo de añadir enlace", () => {
     expect(alCerrar).toHaveBeenLastCalledWith(false, "puntero")
   })
 
-  it("al cerrar, el foco va al destino que decide restoreFocus y no al DialogTrigger que no existe", () => {
+  it("onCloseAutoFocus solo hace preventDefault: no enfoca nada (el foco ya se movió al cerrar)", () => {
     const destino = { focus: vi.fn() } as unknown as HTMLElement
-    pinta({ enter: true, exit: true }, true, () => destino)
+    const restaurar = vi.fn(() => destino)
+    pinta({ enter: true, exit: true }, true, restaurar)
     const evento = { preventDefault: vi.fn() }
     ;(capturado.content[0].onCloseAutoFocus as (e: typeof evento) => void)(evento)
     expect(evento.preventDefault).toHaveBeenCalled()
-    expect(destino.focus).toHaveBeenCalled()
+    expect(restaurar).not.toHaveBeenCalled()
+    expect(destino.focus).not.toHaveBeenCalled()
   })
 })
 

@@ -25,4 +25,9 @@ describe("botón Añadir enlace", () => {
     alPulsar(1)
     expect(abrir).toHaveBeenCalledWith("puntero")
   })
+
+  it("lleva la marca data-foco-respaldo: es el destino del foco si el origen ya no existe", () => {
+    const boton = AddButton({}) as React.ReactElement<Record<string, unknown>>
+    expect(boton.props["data-foco-respaldo"]).toBeDefined()
+  })
 })

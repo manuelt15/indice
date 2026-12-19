@@ -35,7 +35,26 @@ export function viaDeClick(event: { detail: number }): InputVia {
   return event.detail === 0 ? "teclado" : "puntero"
 }
 
-/** A dónde vuelve el foco al cerrar: el elemento que lo tenía antes de abrir, o `respaldo` (body) si ya no existe. */
-export function destinoDeFoco<T extends { isConnected: boolean }>(previo: T | null, respaldo: T): T {
-  return previo && previo.isConnected ? previo : respaldo
+/** Un elemento al que se puede mandar el foco: sigue en la página y no está `disabled`. */
+type Enfocable = { isConnected: boolean; disabled?: boolean }
+
+/**
+ * A dónde va el foco al cerrar, por orden: el elemento que lo tenía al abrir, el respaldo marcado
+ * (el botón «Añadir enlace») y, como último recurso, `cuerpo`. Un candidato que ya no está conectado
+ * o está `disabled` no se elige.
+ */
+export function destinoDeFoco<T extends Enfocable>(origen: T | null, respaldo: T | null, cuerpo: T): T {
+  for (const candidato of [origen, respaldo]) {
+    if (candidato && candidato.isConnected && !candidato.disabled) return candidato
+  }
+  return cuerpo
+}
+
+/**
+ * El foco se mueve justo después del commit que cierra el diálogo, no en `onCloseAutoFocus`
+ * (que Radix dispara al desmontar, tras la salida) ni dentro del propio `onOpenChange(false)`
+ * (la trampa de foco sigue activa y lo devolvería al diálogo).
+ */
+export function debeRestaurarFoco(abiertoAntes: boolean, abiertoAhora: boolean): boolean {
+  return abiertoAntes && !abiertoAhora
 }

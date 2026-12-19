@@ -114,7 +114,9 @@ export function LibraryProvider({
         initialUrl={add.url}
         categories={categories}
         motion={addMotion(add)}
-        restoreFocus={() => destinoDeFoco(origenFoco.current, document.body)}
+        restoreFocus={() =>
+          destinoDeFoco(origenFoco.current, document.querySelector<HTMLElement>("[data-foco-respaldo]"), document.body)
+        }
         onOpenChange={(open, via) => setAdd((s) => (open ? s : cerrarAdd(s, via)))}
         onSaved={(name) => value.notify(`«${name}» se ha guardado en tu índice.`)}
       />

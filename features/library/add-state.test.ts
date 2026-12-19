@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { ADD_CERRADO, addMotion, cerrarAdd, abrirAdd, destinoDeFoco, viaDeClick } from "@/features/library/add-state"
+import { ADD_CERRADO, addMotion, cerrarAdd, abrirAdd, debeRestaurarFoco, destinoDeFoco, viaDeClick } from "@/features/library/add-state"
 
 describe("viaDeClick", () => {
   it("un click que nace del teclado (Enter o Espacio) llega con detail 0 y es teclado", () => {
@@ -13,16 +13,37 @@ describe("viaDeClick", () => {
 })
 
 describe("destinoDeFoco", () => {
-  const body = { isConnected: true, nombre: "body" }
+  type El = { isConnected: boolean; disabled?: boolean; nombre: string }
+  const body: El = { isConnected: true, nombre: "body" }
+  const respaldo: El = { isConnected: true, nombre: "respaldo" }
 
-  it("devuelve el elemento que tenía el foco si sigue en la página", () => {
-    const origen = { isConnected: true, nombre: "origen" }
-    expect(destinoDeFoco(origen, body)).toBe(origen)
+  it("elige el origen si sigue conectado y no está disabled", () => {
+    const origen: El = { isConnected: true, nombre: "origen" }
+    expect(destinoDeFoco(origen, respaldo, body)).toBe(origen)
   })
 
-  it("devuelve body si el elemento ya no existe o no hubo ninguno", () => {
-    expect(destinoDeFoco({ isConnected: false, nombre: "viejo" }, body)).toBe(body)
-    expect(destinoDeFoco(null, body)).toBe(body)
+  it("si el origen ya no está conectado, elige el respaldo marcado", () => {
+    expect(destinoDeFoco({ isConnected: false, nombre: "viejo" }, respaldo, body)).toBe(respaldo)
+    expect(destinoDeFoco(null, respaldo, body)).toBe(respaldo)
+  })
+
+  it("un origen disabled no se elige", () => {
+    expect(destinoDeFoco({ isConnected: true, disabled: true, nombre: "off" }, respaldo, body)).toBe(respaldo)
+  })
+
+  it("un respaldo desconectado o disabled tampoco: queda body como último recurso", () => {
+    expect(destinoDeFoco(null, { isConnected: false, nombre: "r" }, body)).toBe(body)
+    expect(destinoDeFoco(null, { isConnected: true, disabled: true, nombre: "r" }, body)).toBe(body)
+    expect(destinoDeFoco(null, null, body)).toBe(body)
+  })
+})
+
+describe("debeRestaurarFoco", () => {
+  it("solo es true en la transición de abierto a cerrado", () => {
+    expect(debeRestaurarFoco(true, false)).toBe(true)
+    expect(debeRestaurarFoco(false, false)).toBe(false)
+    expect(debeRestaurarFoco(false, true)).toBe(false)
+    expect(debeRestaurarFoco(true, true)).toBe(false)
   })
 })
 

@@ -29,7 +29,7 @@ export function SearchIconButton() {
 export function AddButton({ label = "Añadir enlace" }: { label?: string }) {
   const { openAdd } = useLibrary()
   return (
-    <Button variant="outline" onClick={(event) => openAdd(viaDeClick(event))}>
+    <Button variant="outline" data-foco-respaldo onClick={(event) => openAdd(viaDeClick(event))}>
       <PlusIcon />
       {label}
       <Kbd>N</Kbd>

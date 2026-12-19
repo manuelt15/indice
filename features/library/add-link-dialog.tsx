@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { addLinkAction, previewLinkAction } from "@/features/library/actions"
 import type { InputVia } from "@/features/library/add-state"
-import { viaDeClick } from "@/features/library/add-state"
+import { debeRestaurarFoco, viaDeClick } from "@/features/library/add-state"
 import type { CategoryView } from "@/features/library/types"
 
 const NEW_CATEGORY = "__nueva__"
@@ -43,7 +43,7 @@ export function AddLinkDialog({
   initialUrl: string
   categories: CategoryView[]
   motion: { enter: boolean; exit: boolean }
-  /** Dónde vuelve el foco al cerrar: este diálogo no tiene DialogTrigger al que devolverlo. */
+  /** Dónde vuelve el foco al cerrar (lo decide `destinoDeFoco`); este diálogo no tiene DialogTrigger. */
   restoreFocus: () => HTMLElement | null
   /** `via` solo se informa al cerrar con un origen conocido; sin él, hereda el de la apertura. */
   onOpenChange: (open: boolean, via?: InputVia) => void
@@ -52,6 +52,13 @@ export function AddLinkDialog({
   // Escape y Cerrar llegan antes que onOpenChange(false): se recuerda su origen.
   // Sin ninguno de los dos (clic fuera) es puntero.
   const cierre = React.useRef<InputVia | null>(null)
+
+  // Al pasar de abierto a cerrado, ya con la trampa de foco de Radix suelta, el foco vuelve al origen.
+  const abiertoAntes = React.useRef(open)
+  React.useEffect(() => {
+    if (debeRestaurarFoco(abiertoAntes.current, open)) restoreFocus()?.focus()
+    abiertoAntes.current = open
+  }, [open, restoreFocus])
 
   return (
     <Dialog
@@ -74,8 +81,8 @@ export function AddLinkDialog({
           cierre.current = "teclado"
         }}
         onCloseAutoFocus={(event) => {
+          // Radix lo dispara al desmontar, tras la salida: el foco ya se movió al cerrar (efecto de arriba).
           event.preventDefault()
-          restoreFocus()?.focus()
         }}
       >
         <AddLinkForm
