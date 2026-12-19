@@ -28,7 +28,7 @@ export function toastTree(shown: ToastMessage | null, closing: boolean, onClosed
           onTransitionEnd={(event) => {
             if (closing && event.target === event.currentTarget && event.propertyName === "opacity") onClosed()
           }}
-          className="flex w-full flex-col gap-1 bg-foreground px-5 py-3.5 text-sm text-background transition-[opacity,translate,scale] ease-out-quint starting:-translate-y-3 starting:scale-95 starting:opacity-0 data-[state=closed]:-translate-y-2 data-[state=closed]:opacity-0 data-[state=closed]:duration-150 data-[state=open]:translate-y-0 data-[state=open]:scale-100 data-[state=open]:opacity-100 data-[state=open]:duration-250"
+          className="flex w-full flex-col gap-1 bg-foreground px-5 py-3.5 text-sm text-background transition-aviso ease-out-quint starting:-translate-y-3 starting:scale-95 starting:opacity-0 data-[state=closed]:-translate-y-2 data-[state=closed]:opacity-0 data-[state=closed]:duration-150 data-[state=open]:translate-y-0 data-[state=open]:scale-100 data-[state=open]:opacity-100 data-[state=open]:duration-250"
         >
           <span key={shown.id} className="contents">
             <span aria-hidden className="font-mono text-xs tracking-label text-primary-soft">

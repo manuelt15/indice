@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border font-mono whitespace-nowrap transition duration-150 ease-out-quint outline-none select-none active:scale-97 disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border font-mono whitespace-nowrap transition-press duration-150 ease-out-quint outline-none select-none active:not-focus-visible:scale-97 disabled:pointer-events-none disabled:opacity-45 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-primary [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

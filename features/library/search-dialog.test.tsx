@@ -6,10 +6,12 @@ import { describe, expect, it, vi } from "vitest"
 // se sustituye por elementos planos que conservan className y data-slot.
 vi.mock("radix-ui", async () => {
   const React = await import("react")
-  const plano =
-    (tag: string) =>
-    ({ children, className, ...rest }: { children?: React.ReactNode; className?: string } & Record<string, unknown>) =>
+  const plano = (tag: string) => {
+    const Plano = ({ children, className, ...rest }: { children?: React.ReactNode; className?: string } & Record<string, unknown>) =>
       React.createElement(tag, { className, "data-slot": rest["data-slot"] }, children)
+    Plano.displayName = `Plano(${tag})`
+    return Plano
+  }
   const pasa = ({ children }: { children?: React.ReactNode }) => React.createElement(React.Fragment, null, children)
   return {
     Dialog: {

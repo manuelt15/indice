@@ -11,7 +11,7 @@ function Logo({ className, ...props }: Omit<React.ComponentProps<typeof Link>, "
       className={cn("group inline-flex items-center gap-2 text-base font-medium tracking-tight text-foreground", className)}
       {...props}
     >
-      <Globe className="transition-transform duration-500 ease-out-quint group-hover:-rotate-30" />
+      <Globe className="transition-transform duration-500 ease-out-quint [@media(hover:hover)_and_(pointer:fine)]:group-hover:-rotate-30" />
       índice
     </Link>
   )

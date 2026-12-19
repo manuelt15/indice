@@ -1,8 +1,10 @@
 import type * as React from "react"
+import { readFileSync } from "node:fs"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { toastTree, type ToastMessage } from "@/components/ds/toast"
 
+const css = readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8")
 const a: ToastMessage = { id: 1, text: "Primer aviso", tone: "done" }
 const b: ToastMessage = { id: 2, text: "Segundo aviso", tone: "error" }
 const nada = () => {}
@@ -41,7 +43,8 @@ describe("aviso interrumpible", () => {
   it("se mueve con transiciones CSS interrumpibles, no con keyframes", () => {
     const clases = caja(a).p!.props.className
     expect(clases).not.toMatch(/animate-(in|out)/)
-    expect(clases).toContain("transition-[opacity,translate,scale]")
+    expect(clases).toContain("transition-aviso")
+    expect(css).toContain("--transition-property-aviso: opacity, translate, scale;")
     expect(clases).toContain("ease-out-quint")
   })
 
