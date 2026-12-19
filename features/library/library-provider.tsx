@@ -3,12 +3,14 @@
 import * as React from "react"
 import { Toast, type ToastMessage } from "@/components/ds/toast"
 import { AddLinkDialog } from "@/features/library/add-link-dialog"
+import { ADD_CERRADO, abrirAdd, addMotion, cerrarAdd, type AddState, type InputVia } from "@/features/library/add-state"
 import { SearchDialog } from "@/features/library/search-dialog"
 import type { CategoryView, LinkView } from "@/features/library/types"
 
 type LibraryContext = {
   openSearch: () => void
-  openAdd: (url?: string) => void
+  /** `via` dice con qué se abre: el teclado (N, pegar) aparece al instante; el puntero anima. */
+  openAdd: (via: InputVia, url?: string) => void
   notify: (text: string, tone?: ToastMessage["tone"]) => void
 }
 
@@ -42,7 +44,7 @@ export function LibraryProvider({
   children: React.ReactNode
 }) {
   const [searchOpen, setSearchOpen] = React.useState(false)
-  const [add, setAdd] = React.useState<{ open: boolean; url: string }>({ open: false, url: "" })
+  const [add, setAdd] = React.useState<AddState>(ADD_CERRADO)
   const [toast, setToast] = React.useState<ToastMessage | null>(null)
 
   // Cada aviso nuevo reinicia la cuenta atrás; el anterior se sustituye.
@@ -55,9 +57,9 @@ export function LibraryProvider({
   const value = React.useMemo<LibraryContext>(
     () => ({
       openSearch: () => setSearchOpen(true),
-      openAdd: (url = "") => {
+      openAdd: (via, url = "") => {
         setSearchOpen(false)
-        setAdd({ open: true, url })
+        setAdd((s) => abrirAdd(s, via, url))
       },
       notify: (text, tone = "done") => setToast({ id: Date.now(), text, tone }),
     }),
@@ -74,7 +76,7 @@ export function LibraryProvider({
       if (event.key.toLowerCase() === "n" && !event.metaKey && !event.ctrlKey && !event.altKey && !isTyping(event.target)) {
         if (document.querySelector("[data-slot=dialog-content]")) return
         event.preventDefault()
-        value.openAdd()
+        value.openAdd("teclado")
       }
     }
     function onPaste(event: ClipboardEvent) {
@@ -82,7 +84,7 @@ export function LibraryProvider({
       const text = event.clipboardData?.getData("text") ?? ""
       if (looksLikeUrl(text)) {
         event.preventDefault()
-        value.openAdd(text.trim())
+        value.openAdd("teclado", text.trim())
       }
     }
     window.addEventListener("keydown", onKey)
@@ -101,14 +103,15 @@ export function LibraryProvider({
         onOpenChange={setSearchOpen}
         links={links}
         categories={categories}
-        onAddUrl={(url) => value.openAdd(url)}
+        onAddUrl={(url) => value.openAdd("teclado", url)}
       />
       <AddLinkDialog
-        key={add.open ? `open-${add.url}` : "closed"}
         open={add.open}
+        session={add.session}
         initialUrl={add.url}
         categories={categories}
-        onOpenChange={(open) => setAdd((s) => ({ ...s, open }))}
+        motion={addMotion(add)}
+        onOpenChange={(open, via) => setAdd((s) => (open ? s : cerrarAdd(s, via)))}
         onSaved={(name) => value.notify(`«${name}» se ha guardado en tu índice.`)}
       />
       <Toast message={toast} />

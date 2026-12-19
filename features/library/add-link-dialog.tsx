@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { addLinkAction, previewLinkAction } from "@/features/library/actions"
+import type { InputVia } from "@/features/library/add-state"
 import type { CategoryView } from "@/features/library/types"
 
 const NEW_CATEGORY = "__nueva__"
@@ -22,8 +23,63 @@ function isHttpUrl(value: string) {
   }
 }
 
-/** Añadir un enlace: propone el nombre a partir del título de la página; tú decides antes de guardar. */
+/**
+ * Cáscara del diálogo: sobrevive a su propia salida. El formulario va dentro y se
+ * remonta en cada apertura (`session`), así que siempre empieza limpio y con la URL nueva.
+ */
 export function AddLinkDialog({
+  open,
+  session,
+  initialUrl,
+  categories,
+  motion,
+  onOpenChange,
+  onSaved,
+}: {
+  open: boolean
+  session: number
+  initialUrl: string
+  categories: CategoryView[]
+  motion: { enter: boolean; exit: boolean }
+  /** `via` solo se informa al cerrar con un origen conocido; sin él, hereda el de la apertura. */
+  onOpenChange: (open: boolean, via?: InputVia) => void
+  onSaved: (name: string) => void
+}) {
+  // Escape llega antes que onOpenChange(false): se recuerda para saber que fue el teclado.
+  const escape = React.useRef(false)
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        const via: InputVia = escape.current ? "teclado" : "puntero"
+        escape.current = false
+        onOpenChange(next, next ? undefined : via)
+      }}
+    >
+      <DialogContent
+        label="añadir enlace"
+        animateEnter={motion.enter}
+        animateExit={motion.exit}
+        onEscapeKeyDown={() => {
+          escape.current = true
+        }}
+      >
+        <AddLinkForm
+          key={session}
+          open={open}
+          initialUrl={initialUrl}
+          categories={categories}
+          onOpenChange={onOpenChange}
+          onSaved={onSaved}
+        />
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** Añadir un enlace: propone el nombre a partir del título de la página; tú decides antes de guardar. */
+function AddLinkForm({
   open,
   initialUrl,
   categories,
@@ -33,7 +89,7 @@ export function AddLinkDialog({
   open: boolean
   initialUrl: string
   categories: CategoryView[]
-  onOpenChange: (open: boolean) => void
+  onOpenChange: (open: boolean, via?: InputVia) => void
   onSaved: (name: string) => void
 }) {
   const router = useRouter()
@@ -114,9 +170,7 @@ export function AddLinkDialog({
   }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent label="añadir enlace">
-        <form onSubmit={submit} className="flex flex-col gap-4 overflow-y-auto px-6 pt-8 pb-6">
+    <form onSubmit={submit} inert={!open} className="flex flex-col gap-4 overflow-y-auto px-6 pt-8 pb-6">
           <div className="flex flex-col gap-1">
             <DialogTitle>Añadir enlace</DialogTitle>
             <DialogDescription>Te proponemos un nombre a partir de la página. Lo revisas antes de guardar.</DialogDescription>
@@ -206,15 +260,13 @@ export function AddLinkDialog({
           ) : null}
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false, "puntero")}>
               Cancelar
             </Button>
             <Button type="submit" disabled={pending}>
               Guardar
             </Button>
           </div>
-        </form>
-      </DialogContent>
-    </Dialog>
+    </form>
   )
 }
