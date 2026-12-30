@@ -12,7 +12,8 @@
     "db:generate": "drizzle-kit generate",
     "db:setup": "node scripts/db-setup.mts",
     "db:migrate": "node --env-file=.env.local ./node_modules/.bin/drizzle-kit migrate",
-    "db:migrate:produccion": "DB_TARGET=produccion node --env-file=.env.local ./node_modules/.bin/drizzle-kit migrate"
+    "db:migrate:produccion": "DB_TARGET=produccion node --env-file=.env.local ./node_modules/.bin/drizzle-kit migrate",
+    "comprobar": "npm run lint && next typegen && npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
