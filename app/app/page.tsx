@@ -5,6 +5,7 @@ import { Frame, FrameFooter } from "@/components/ds/frame"
 import { GlyphBars } from "@/components/ds/glyph-bars"
 import { GlyphHeatmap, GlyphHeatmapLegend } from "@/components/ds/glyph-heatmap"
 import { Logo } from "@/components/ds/logo"
+import { RecentList } from "@/components/ds/recent-list"
 import { SiteFooter } from "@/components/ds/site-footer"
 import { SiteIcon } from "@/components/ds/site-icon"
 import { Button } from "@/components/ui/button"
@@ -119,20 +120,16 @@ export default async function AppPage() {
             </Frame>
 
             <Frame label="recientes">
-              <ul className="flex flex-col">
-                {links.slice(0, 6).map((l) => (
-                  <li key={l.id} className="flex min-w-0 items-center gap-3 border-t border-dotted border-faint py-1.5 first:border-t-0">
-                    <SiteIcon src={faviconSrc(l.host)} name={l.name} />
-                    <a href={l.url} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm hover:text-primary">
-                      {l.name}
-                    </a>
-                    <span className="hidden shrink-0 font-mono text-2xs text-muted-foreground sm:inline">
-                      {categoryName.get(l.categoryId ?? "") ?? ""}
-                    </span>
-                    <span className="shrink-0 font-mono text-2xs text-muted-foreground">{relativeDay(new Date(l.createdAt), now)}</span>
-                  </li>
-                ))}
-              </ul>
+              <RecentList
+                items={links.slice(0, 6).map((l) => ({
+                  id: l.id,
+                  name: l.name,
+                  href: l.url,
+                  category: categoryName.get(l.categoryId ?? "") ?? "",
+                  when: relativeDay(new Date(l.createdAt), now),
+                  iconSrc: faviconSrc(l.host),
+                }))}
+              />
             </Frame>
 
             {pinned.length > 0 ? (

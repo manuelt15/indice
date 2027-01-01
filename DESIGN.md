@@ -159,6 +159,7 @@ Capas: `components/ui` (primitivos de shadcn adaptados) y `components/ds` (pieza
 - **Frame / FrameFooter**: marco punteado con cruces y etiqueta `[ … ]`.
 - **GlyphHeatmap / GlyphHeatmapLegend**: mapa de calor de 7 filas por semana con `·░▒▓█`. En móvil abre mostrando la semana actual.
 - **GlyphBars**: barras horizontales con `█░`.
+- **RecentList**: últimos guardados con categoría y fecha. La fila entera es el enlace.
 - **IndexList / IndexEntry / IndexJump**: biblioteca A–Z con puntos guía y barra de letras. Ordena con las reglas del español (la Ñ después de la N, las tildes no separan).
 - **SiteIcon**: favicon o, si no hay o falla al cargar, la inicial. En oscuro lleva un fondo claro mínimo para que los favicons negros sigan viéndose.
 - **ThemeToggle**: sistema, claro u oscuro. El tema se aplica antes de pintar (`lib/theme.ts`), sin parpadeo. Los radios miden 28 px y llevan `hit-slop`.

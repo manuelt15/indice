@@ -5,8 +5,8 @@ import { GlyphBars } from "@/components/ds/glyph-bars"
 import { GlyphHeatmap, GlyphHeatmapLegend } from "@/components/ds/glyph-heatmap"
 import { IndexList } from "@/components/ds/index-list"
 import { Logo } from "@/components/ds/logo"
+import { RecentList } from "@/components/ds/recent-list"
 import { SiteFooter } from "@/components/ds/site-footer"
-import { SiteIcon } from "@/components/ds/site-icon"
 import { ThemeToggle } from "@/components/ds/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { SAMPLE_LINKS, sampleHeatWeeks } from "@/lib/sample-links"
@@ -96,18 +96,7 @@ export default function Home() {
             </Frame>
             <Frame label="categorías"><GlyphBars rows={categories} /></Frame>
             <Frame label="recientes">
-              <ul className="flex flex-col">
-                {recent.map((link) => (
-                  <li key={link.id} className="flex min-w-0 items-center gap-3 border-t border-dotted border-faint py-1.5 first:border-t-0">
-                    <SiteIcon name={link.name} />
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" className="min-w-0 flex-1 truncate text-sm hover:text-primary">
-                      {link.name}
-                    </a>
-                    <span className="hidden shrink-0 font-mono text-2xs text-muted-foreground sm:inline">{link.category}</span>
-                    <span className="shrink-0 font-mono text-2xs text-muted-foreground">{link.when}</span>
-                  </li>
-                ))}
-              </ul>
+              <RecentList items={recent} />
             </Frame>
             <Frame label="biblioteca A–Z" className="md:col-span-2">
               <IndexList items={SAMPLE_LINKS} />
